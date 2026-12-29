@@ -2,7 +2,7 @@
 (function(g){
   'use strict';
   const rx = {
-    tech:/后端|前端|全栈|模型开发|大语言模型|技术研发|开发了|开发工程|研发工程|软件工程|测试工程|运维工程|算法|深度学习|数据工程|大模型|编程|程序员|架构师|机器学习|多模态|智能体|人工智能|爬虫|[a-z]+开发|代码|数据库|接口开发|(?:^|[^a-z])(?:langchain|llms?|rag|javascript|typescript|python|java|software|developer|programmer|machine learning|data (?:engineer|scientist)|apis?|backend|frontend|back-end|front-end|full[ -]?stack|devops|sql|kubernetes|microservices?|latency)\b/i,
+    tech:/后端|前端|全栈|模型开发|大语言模型|技术研发|开发了|开发工程|研发工程|软件工程|测试工程|运维工程|算法|深度学习|数据工程|大模型|编程|程序员|架构师|机器学习|多模态|智能体|人工智能|爬虫|[a-z]+开发|代码|数据库|接口(?:开发|延迟|响应|耗时|性能|压测)|压测|QPS|P9[59]|高并发|(?:^|[^a-z])(?:langchain|llms?|rag|javascript|typescript|python|java|software|developer|programmer|machine learning|data (?:engineer|scientist)|apis?|backend|frontend|back-end|front-end|full[ -]?stack|devops|sql|kubernetes|microservices?|latency)\b/i,
     product:/产品经理|产品设计|需求分析|产品助理|产品负责人|原型|产品规划|用户研究|竞品分析|需求评审|产品迭代|\b(?:prd|product (?:manager|management|designer|owner|lead)|user research|prototype|usability|roadmap|ux design)\b/i,
     operations:/会员|活动策划|运营|增长|留存|复购|新媒体|用户召回|私域|社群|投放|拉新|电商|转化率|获客|\b(?:growth|operations|retention|activation|conversion|marketing|campaigns?|social media|e-commerce|acquisition)\b/i,
     sales:/大客户|销售|商务拓展|渠道经理|客户经理|售前|拜访|签约|商机|回款|续约|客户成功|\b(?:sales|account (?:executive|manager)|business development|prospecting|customer success|renewals?|leads?|sales pipeline|closed \d+ deals?|prospects?)\b/i

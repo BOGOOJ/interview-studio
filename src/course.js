@@ -17,24 +17,37 @@
     return chars.slice(0, n).join('') + (chars.length > n ? '…' : '');
   };
   const renderNumber = n => String(Number(n.toFixed(6)));
-  const rounded = n => (Number(n.toFixed(4)) === n ? '' : '约') + renderNumber(n);
-  const explain = text => {
-    // Only compare two explicit percentage levels. Never turn a range into a change.
-    const s = text.replace(/％/g, '%').replace(/\s/g, '');
-    const pair = s.match(/(?:^|[^.\d+−-])(\d{1,5}(?:\.\d{1,6})?)%(?:提升到|提升至|提高到|提高至|上升到|上升至|增长到|增长至|降低到|降低至|下降到|下降至|降至|降到|增至|升至|变为|到|至|→|->)(\d{1,5}(?:\.\d{1,6})?)%(?!的?区间|的?范围)/);
-    if (!pair) return '';
-    const a = Number(pair[1]), b = Number(pair[2]);
+  const rounded = n => (Math.abs(Number(n.toFixed(2)) - n) < 1e-10 ? '' : '约') + Number(n.toFixed(2));
+  // Require two explicit, comparable units and a change verb. A window like
+  // “7 天” in front of “复购率从 12% 到 15%” must not become the main figure.
+  function compare(text) {
+    const s = text.replace(/％/g, '%');
+    const pair = s.match(/(?:^|[^.\d+−,-])(\d{1,8}(?:\.\d{1,6})?)\s*(%|毫秒|秒|ms\b|s\b|seconds?\b|万元|元|人|单|次|件|家)\s*((?:提升|提高|上升|增长|降低|下降|减少|缩短|优化|变|降|增|升|减)?[到至]|变为|→|->|to\b)\s*(\d{1,8}(?:\.\d{1,6})?)\s*(%|毫秒|秒|ms\b|s\b|seconds?\b|万元|元|人|单|次|件|家)/i);
+    if (!pair) return null;
+    const [,from,left,verb,to,right] = pair;
+    const before = s.slice(0,pair.index + pair[0].indexOf(from));
+    const after = s.slice(pair.index + pair[0].length);
+    if (/\d，$/.test(before)) return null;
+    if (/^(?:到|至|to)$/i.test(verb) && !/(?:从|由|from)\s*$/i.test(before)) return null;
+    if (/^\s*(?:的?区间|的?范围|之间|不等|波动|[\/／])/.test(after)) return null;
+    const time = u => /^(?:秒|s|seconds?)$/i.test(u) ? 1000 : /^(?:毫秒|ms)$/i.test(u) ? 1 : 0;
+    const duration = time(left) && time(right);
+    if (!duration && left !== right) return null;
+    const a = Number(from) * (time(left) || 1), b = Number(to) * (time(right) || 1);
     const diff = Number((b - a).toFixed(6));
     const direction = diff > 0 ? '增加' : '减少';
+    const label = from + left + ' → ' + to + right;
+    const unit = duration ? ' 毫秒' : left;
+    const delta = left === '%' ? ' 个百分点' : unit;
     const relative = a === 0 ? '原值为零，不能计算相对增幅。'
       : diff === 0 ? '相对变化为 0%。'
-      : '以 ' + a + '% 为基准，' + renderNumber(Math.abs(diff)) + ' ÷ ' + a +
-        ' × 100% 得到相对' + direction + '幅度' + rounded(Math.abs(diff / a * 100)) + '%。' +
-        ' 这项计算只说明变化幅度，不能单独证明由某项行动造成。';
-    return '如果 ' + a + '% 和 ' + b + '% 是同一指标的前后值，' +
-      (diff === 0 ? '两者相差 0 个百分点。' : '绝对变化是' + direction + ' ' +
-        renderNumber(Math.abs(diff)) + ' 个百分点。') + relative;
-  };
+      : '以 ' + renderNumber(a) + unit + ' 为基准，' + renderNumber(Math.abs(diff)) + ' ÷ ' + renderNumber(a) +
+        ' × 100% 得到相对' + direction + '幅度' + rounded(Math.abs(diff / a * 100)) + '%。';
+    return {label, duration, percent:left==='%', text:'若 ' + label + ' 是同一指标的前后值，' +
+      (diff === 0 ? '两者相差 0' + delta + '。' : '后者比前者' + direction + ' ' +
+        renderNumber(Math.abs(diff)) + delta + '。') + relative +
+      '单看前后值，无法把变化归因于个人。'};
+  }
 
   // A prompt, five progressively harder follow-ups and an oral scaffold per dimension.
   const coaching = [
@@ -85,27 +98,111 @@
     }
   ];
 
+  // Point out the first claim an interviewer can test, without inventing duties.
+  function contribution(s) {
+    if (/(?:并非|没有|未曾|并未|未|不)(?:直接|本人|亲自)?(?:参与|主导|负责|经手|带领)/.test(s)) return {
+      excluded:true,
+      ask:'哪一步不在你的职责内？哪些细节是你亲自核对过的？',
+      probe:'如果追问你没参与的环节，能否说明需要向谁核实？',
+      cue:'我能确认的事实 → 信息来源 → 职责边界',
+      oral:'我能核实的是【事实】，依据是【记录】。至于【没参与的环节】，我需要向【相关人员】确认。'
+    };
+    if (/协助|配合|参与|协同|合作|共同|collaborated|assisted|contributed|supported/i.test(s)) return {
+      ask:'你参与了哪一步？把你交出去的东西和团队最后的成绩分开讲。',
+      probe:'交到你手上时是什么样的？经过你这一手，具体多了什么？',
+      cue:'协作范围 → 我做的改变 → 由谁接手',
+      oral:'这件事我参与的是【环节】。我接到【原材料】，做了【一个动作】，交给【接手人】核对。后续【环节】由团队其他成员负责。'
+    };
+    if (/主导|牵头|全权|带领|统筹|\bled\b/i.test(s)) return {
+      ask:'你能独自拍板哪件事？哪件事还要和别人商量？',
+      probe:'如果有人不同意你的选择，最终按什么依据定下来？',
+      cue:'权限 → 一个决定 → 理由 → 批准人',
+      oral:'我能决定的是【范围】。当时还有【备选】，考虑到【约束】我选了【实际方案】。超出权限的【事项】由【实际决策人】确认。'
+    };
+    if (/课程|社团|校园|实习|作业|毕业|志愿|竞赛|答辩/.test(s)) return {
+      ask:'如果只能展示一页作品，你会指着哪处说“这里是我改的”？',
+      probe:'选一处修改。修改前后各是什么样，为什么改？',
+      cue:'任务要求 → 修改前后 → 反馈或验证',
+      oral:'当时要交【作品】。我发现【具体问题】，把【原做法】改成【新做法】。可以通过【版本差异、演示或反馈】看到这次修改。'
+    };
+    if (/接口|并发|延迟|性能|数据库|压测|缓存|latency|\bAPI\b/i.test(s)) return {
+      ask:'你亲手改了哪一处？用同一个请求讲讲改动前后有什么不同。',
+      probe:'如果只撤回你改的那部分，重跑哪个用例最能看出差别？',
+      cue:'具体请求 → 我的修改 → 验证记录 → 适用范围',
+      oral:'针对【请求】，我改了【实际环节】。在【测试条件】下，我用【同一组输入】对比修改前后，核实了【结果】。暂时还不能确认【未测试场景】。',
+      example:'我改了报表接口的缓存键。原来切换月份后可能读到上个月的报表。我把月份加入键里，连续请求两个月份，逐行和原始数据核对。这组用例通过了，还没有验证高并发场景。'
+    };
+    if (/试用|签约|报价|商务|回款/.test(s)) return {
+      ask:'从接触客户到目前这一步，你推动了哪一个可以核实的决定？',
+      probe:'客户口头认可了什么，又书面确认了什么？',
+      cue:'客户顾虑 → 我做的核对 → 客户的下一步',
+      oral:'客户担心【问题】，我核对了【事实】。随后客户确认【具体行动】，仍待确认的是【后续事项】。'
+    };
+    return null;
+  }
+
+  // Teach the distinction most likely to be lost when a short claim is retold.
+  function evidence(s, pair, number) {
+    const pct = s.match(/\bP(90|95|99(?:\.9)?)\b/i);
+    if (pair?.duration || (!pair && /延迟|耗时|响应时间|延时|毫秒|latency|\d\s*ms\b/i.test(s))) {
+      const stat = pct ? 'P' + pct[1] : '耗时';
+      return {
+        ask:'算' + (pct ? ' ' + stat + ' ' : stat) + '时，从哪一步计到哪一步？超时请求算进去了吗？',
+        probe:'如果优化后只保留成功请求，慢请求都超时了，这个指标会怎样变？',
+        audit:(pct ? stat + ' 是把请求耗时从小到大排列，在 ' + pct[1] + '% 位置附近读到的值。它不能代表平均值或每个用户。' : '区分一次实测、平均耗时和慢请求的耗时。') +
+          '固定并发量、请求类型和缓存状态，同时报告超时率。',
+        cue:'计时起止 → 测试条件 → 延迟分布 → 超时率',
+        example:'我用同一批请求回放，发现平均耗时变短，但最慢的那批仍要等。按缓存命中情况拆开后，首次查询的等待时间几乎没变。所以我只报告了已命中请求的改善。'
+      };
+    }
+    if (pair?.percent) return {
+      ask:'“' + pair.label + '”相差几个百分点？和相对变化有什么区别？',
+      probe:'两期的分母分别包含什么？如果第二期只留下更容易成功的样本，结论还成立吗？',
+      audit:'先写出两期的分子和分母，检查入选规则、去重和观察时长。两个百分比相减得到百分点，再用差值除以非零的原值才是相对变化。',
+      cue:'分子和分母 → 百分点 → 相对变化 → 其他解释'
+    };
+    if (!pair && number && /个百分点|[%％]/.test(number)) return {
+      ask:'“' + number + '”是最后的水平、相对变化，还是两个比率的差？',
+      probe:'能从记录还原比较基准吗？缺少基准时，哪句结论需要收回？',
+      audit:'只报一个数，先核实它的含义。举例，原来是 20%，相对提高 10% 后是 22%，提高 10 个百分点后是 30%。只知道“提高 10%”无法反推实际前后值。',
+      cue:'原始表述 → 单位 → 比较基准 → 未知项'
+    };
+    if (/QPS|TPS|吞吐量|每秒请求/i.test(s)) return {
+      ask:'峰值能维持多久？达到这个吞吐量时，延迟和错误率分别怎样？',
+      probe:'把重试也算进请求数，会不会让吞吐量看似变高？',
+      audit:'先区分发出的请求和成功完成的请求。固定统计时段、并发、机器配置和请求类型，把稳定吞吐量与瞬时峰值分开。',
+      cue:'统计窗口 → 成功数 → 延迟和错误率 → 资源成本'
+    };
+    if (!number) return {
+      ask:'不用增长数字，你能用什么证明这项工作确实完成了？',
+      probe:'若只能展示一项材料，你会用哪个版本、哪条反馈或哪次演示？',
+      audit:'没有数字也能讲清结果。把修改前后的作品放在一起，指出自己改了什么、按哪条要求核对。只有交付记录就只讲交付，别编增长率。',
+      cue:'交付物 → 验收要求 → 可见变化 → 尚未验证',
+      oral:'我交付了【作品或记录】，按【要求】核对了【具体部分】。目前能证明的是【完成或被采用的部分】，还没有证据说明【更长期效果】。'
+    };
+    return null;
+  }
+
   // A diagnosis only selects a practice direction. It is never a new résumé fact.
   function diagnose(item) {
     const s = item.text;
-    const rate = explain(s);
+    const pair = compare(s);
+    const rate = pair?.text || '';
     const figures = [...new Set((item.metrics || []).filter(m => typeof m === 'string' && m && s.includes(m)))];
-    const number = figures[0] || (s.match(/\d+(?:\.\d+)?\s*(?:%|％|万元|小时|分钟|毫秒|天|人|次|个|倍|元|ms|万)/i) || [])[0];
+    const number = pair?.label || figures.find(v=>/[%％]|个百分点|毫秒|ms\b/i.test(v)) || figures[0] ||
+      (s.match(/\d+(?:\.\d+)?\s*(?:%|％|万元|小时|分钟|毫秒|天|人|次|个|倍|元|ms|万)/i) || [])[0];
+    const owner = contribution(s), result = evidence(s,pair,number);
     const checks = [];
-    if (/主导|牵头|独立|全权|带领/.test(s)) checks.push('说明你能决定的范围。列出一个实际决定和一个仍需他人批准的事项。');
-    if (/协助|支持|配合|参与|协同|合作|共同/.test(s)) checks.push('保留协作措辞。说出你经手的步骤，不能把团队整体成果改写为个人主导。');
+    if (owner?.excluded) checks.push('保留原句中的否定措辞。没有参与的部分，不能说成自己做过的工作。');
+    else if (/协助|支持|配合|参与|协同|合作|共同/.test(s)) checks.push('保留协作措辞。说出你经手的步骤，不能把团队整体成果改写为个人主导。');
+    else if (/主导|牵头|独立|全权|带领/.test(s)) checks.push('说明你能决定的范围。列出一个实际决定和一个仍需他人批准的事项。');
     if (/目标|预计|计划|拟定|有望|预期/.test(s)) checks.push('把设定的目标和实际观测结果分开，没有验收记录时保留目标措辞。');
     if (/提升|增长|下降|降低|减少|节省|优化|提高|改善|缩短/.test(s)) checks.push('找出相同条件下的旧值和新值，并列出一个同期变化。单纯前后对比不足以说明原因。');
     if (/掌握|精通|熟悉|了解|擅长/.test(s)) checks.push('选一个你能现场演示的最小任务。说清输入、产出和一个不适用的情况，避免只报熟练程度。');
     if (/课堂|社团|毕业|课程|大赛|竞赛|校园|作业|模拟|实训/.test(s)) checks.push('保留学习或模拟环境。用作品、版本、展示反馈作证，不推断真实业务收益。');
     if (!checks.length) checks.push('找一份能说明本人动作的材料，例如版本差异、交接清单或反馈记录。没有记录的细节留待本人补充。');
-    let audit = '未识别出可直接复算的数值。可以使用可查的交付物、验收标准或反馈记录，无须补造百分比。';
-    if (number) {
-      const q = /[%％]|率|占比/.test(s) ? '说明分子、分母、去重方式和观察窗口。如果是增幅，还要说明比较基准。'
-        : /时间|耗时|延迟|时长|毫秒|分钟|小时|ms/i.test(s) ? '先说起点和终点，再区分单次、平均值和最慢的一批。检查前后工作量是否一样。'
-        : '核实单位、统计对象和起止时间。区分任务量、完成量与实际效果，检查是否重复累计。';
-      audit = '先核对“' + shorten(figures.join('、') || number, 60) + '”。' + q;
-    }
+    const audit = (number ? '先核对“' + shorten(number, 40) + '”。' : '') +
+      (result?.audit || '核实单位、统计对象和起止时间。区分任务量、完成量与实际效果，检查是否重复累计。');
     const topicChecks = [
       [/模型|算法|特征|训练集|召回率|准确率|AUC|F1|机器学习|推理/i, '比较模型时如何保证样本和评测规则可比？', '挑一个预测错误的样本，怎样判断是数据、标注还是模型问题？'],
       [/投放|营销|运营|召回活动|复购|促销|留存|推送|转化/, '哪些人有资格进入本次统计，重复触达算几次？', '如果这批用户原本就更活跃，你会怎样核实活动效果？'],
@@ -116,7 +213,7 @@
       [/带领|协调|沟通|跨部门|组织|团队/, '交接时如何确认双方理解的是同一件事？', '如果两个环节都在等对方，你会先澄清什么？'],
       [/掌握|熟悉|了解|擅长|精通/, '能选择一个最小任务并当场演示这项技能吗？', '什么场景下你会考虑其他方法？']
     ].find(([pattern]) => pattern.test(s));
-    return {rate, audit, checks, number, probes: topicChecks ? topicChecks.slice(1) : []};
+    return {rate, audit, checks, number, owner, result, probes: topicChecks ? topicChecks.slice(1) : []};
   }
 
   // Each entry corresponds to a track lesson before sorting. Preserve the alignment
@@ -247,8 +344,8 @@
     const quote = i => ['简历原句 · ' + items[i].id, items[i].text];
     const lesson = (n, i) => pad(n) + '.' + pad(i + 1);
     const topics = selectTopics(pack,profile);
-    const primary = audit.findIndex(a => a.number || a.rate);
-    const proof = primary < 0 ? 0 : primary;
+    const primary = audit.findIndex(a => a.rate);
+    const proof = primary < 0 ? Math.max(0,audit.findIndex(a => a.number)) : primary;
 
     add(0, '第一天，只练清楚一件事',
       ['今天的任务', '面向' + role + '，用一次亲自参与的行动回答“你具体做了什么”。打开 Q01，保留第一次回答，最后对照重答。'],
@@ -335,17 +432,31 @@
         ['连续追问',five.map((q,j) => (j+1) + '. ' + q).join('\n')],
         ['验收与补练',coaching[d].evidence + ' 答不出时读 ' + lessonId + '，再回到 ' + id + '。']);
     }
+    function focusFor(a,d) {
+      const c = coaching[d], target = d === 0 ? a.owner : d === 3 ? a.result : null;
+      const stem = target?.ask || (d === 3 && a.number ? '“' + shorten(a.number,28) + '”统计了什么？怎样排除重复累计？' : c.ask);
+      return {stem, cue:target?.cue || c.cues, oral:target?.oral || c.oral, probe:target?.probe, example:target?.example};
+    }
     function personal(i,d) {
       const a = audit[i], c = coaching[d];
-      const stem = d === 3 && a.number ? '请解释“' + shorten(a.number,28) + '”的统计口径和证据。' : c.ask;
-      const probe = d === 3 && a.rate ? ['绝对变化与相对变化分别是多少？'] : [];
-      const path = [c.prompts[0], ...probe, ...a.probes, c.prompts[2], c.prompts[4]];
+      const focus = focusFor(a,d);
+      const path = [focus.probe || c.prompts[0], a.probes[0] || c.prompts[1],
+        c.prompts[2], a.probes[1] || c.prompts[3], c.prompts[4]];
+      // Keep the public challenge, practice log, book 07 and first mock in sync.
+      if (profile.demo && i === 0 && d === 0) {
+        const intro = globalThis.studioChallenge;
+        const sample = intro.example(profile.track);
+        return ask(i,d,intro.prompt(profile.track),'个人动作 → 判断依据 → 结果 → 不能证明的部分',
+          '虚构示范 · 仅学习表达方式\n' + sample.strong, path, lesson(6,i),
+          ['第一稿', sample.weak]);
+      }
       const advice = d === 3 ? a.rate || a.audit : d === 0 ? a.checks[0] : c.test;
-      const example = worked[profile.track]?.[d] || c.example;
+      const example = focus.example || worked[profile.track]?.[d] || c.example;
       const extra = topics.find(t => t.matched===i);
       const bridge = extra ? '可以对照 ' + lesson(2,topics.indexOf(extra)) + ' 的“' + extra.title + '”，区分实际做法与备选方法。' : '';
-      ask(i,d,'针对“' + subject(i,40) + '”，' + stem,c.cues,
-        '虚构示范 · 仅学习表达方式\n' + example + '\n回到简历原句 · ' + advice + '\n口述提纲（只填已确认事实）\n' + c.oral, path, lesson(6,i),
+      ask(i,d,'针对“' + subject(i,40) + '”，' + focus.stem,focus.cue,
+        '回到简历原句 · ' + advice + '\n口述提纲（只填已确认事实）\n' + focus.oral +
+        '\n虚构示范 · 仅学习表达方式\n' + example, path, lesson(6,i),
         bridge && ['相关课节', bridge]);
     }
     items.forEach((item,i) => {
@@ -354,13 +465,13 @@
         /故障|异常|排查|纠错|风险|失败|投诉/.test(item.text) ? 2 :
         /选择|取舍|决策|选型|比较|权衡/.test(item.text) ? 4 :
         /协助|参与|负责|主导/.test(item.text) && counts[0] <= counts[1] ? 0 : 1;
-      const c = coaching[d];
+      const c = coaching[d], focus = focusFor(a,d);
       const relevant = topics.map((t,k)=>t.matched===i ? lesson(2,k) + '  ' + t.title : '').filter(Boolean);
       add(6,anchor(i),quote(i),['需要核实',a.checks.join('\n')],
         ['结果依据',a.audit],['按原句试算',a.rate],
         ['岗位补课 · 关联词仅作学习线索',relevant.join('\n')],
-        i===0 && proof!==0 && ['接着核对数字','下一条含数字的经历在 ' + lesson(6,proof) + '。先确认单位和比较对象，再核实数字能支持的结论。'],
-        ['练习问题',c.ask + ' 用“' + c.cues + '”组织回答。'],
+        i===0 && proof!==0 && ['接着核对数字','到 ' + lesson(6,proof) + ' 核对数字。先确认单位和比较对象，再核实数字能支持的结论。'],
+        ['练习问题',focus.stem + ' 用“' + focus.cue + '”组织回答。'],
         ['练完检查',c.test + ' 对照 ' + lesson(7,i) + ' 的追问。需要更多讲解时读 ' + fallback[d] + '。']);
       personal(i,d);
     });

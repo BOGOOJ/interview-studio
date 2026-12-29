@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>讲清楚 · 面试练习室</title>
+<title>讲清楚 · 简历面试练习室</title>
+<meta name="description" content="用一段经历练习面试。五个岗位案例、回答自查、五轮追问与 11 册教材，在浏览器本地运行。">
+<meta name="theme-color" content="#103f39">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='11' fill='%23006552'/%3E%3Cpath d='M8 9h20v13H17l-5 5v-5H8z' stroke='white' stroke-width='2' fill='none'/%3E%3Cpath d='M13 14h10m-10 4h6' stroke='%23ffcc81' stroke-width='2'/%3E%3C/svg%3E">
 <style id="skin">*{box-sizing:border-box}
 :root{color-scheme:light;--ink:#172f30;--muted:#58706b;--paper:#faf9f5;--card:#fff;--line:#dce3dd;--teal:#006652;--mint:#dcf1e6;--sun:#ffcc81;--accent:#974521}
 body{margin:0;background:var(--paper);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -116,6 +119,134 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
  .hero p{font-size:13px}
  #top{min-height:54px}
 }
+
+/* First-use and practice surfaces */
+:root{--paper:#f7f8f2;--teal:#006653;--ink:#112f2d}
+body:has(.intro){background:radial-gradient(ellipse at 5% 0%,#ecf3e9,transparent 54%),var(--paper)}
+header{background:transparent}
+header .wrap{min-height:70px}
+#top .repo{display:inline-flex;align-items:center;font-size:14px;font-weight:650;padding:6px 8px;text-decoration:none;color:var(--ink)}
+.repo:hover{text-decoration:underline!important}
+.intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5.8vw,72px);margin:16px 0 28px}
+.hero{padding:0}
+.hero h1{margin:0 0 16px;font-size:clamp(39px,4.3vw,58px);letter-spacing:-.055em;line-height:1.23}
+.hero p{line-height:1.65;font-size:17px}
+.hero .roles{display:flex;justify-content:space-between;gap:4px;margin:25px 0 11px}
+.roles button{font-weight:600;font-size:14px;color:#46665f;white-space:nowrap;padding:7px 8px;border-radius:9px}
+.roles button[aria-pressed=true]{background:#d6ecdd;color:#064f42}
+.challenge{position:relative;isolation:isolate;background:#0d433c;padding:22px 25px 23px;border-radius:19px;color:white;overflow:hidden}
+.challenge:before,.challenge:after{position:absolute;content:"";pointer-events:none;width:215px;height:215px;bottom:-130px;right:-52px;border-radius:100%;border:1px solid #99d9be39;box-shadow:0 0 0 17px #99d9be15,0 0 0 34px #99d9be14,0 0 0 51px #99d9be12;z-index:-1}
+.challenge:after{width:76px;height:76px;right:19px;bottom:-34px}
+.challenge .question-icon{background:var(--sun);color:var(--ink);width:24px;height:24px;text-align:center;border-radius:50% 50% 50% 2px;font:bold 17px/24px Georgia,serif}
+.challenge small,.challenge p{color:#c8e7d8;font-size:14px}
+.challenge small{font-size:12px}
+.challenge p{margin-top:16px;max-width:100%}
+.challenge h2{margin:6px 0 21px;font-size:clamp(22px,2vw,26px);text-wrap:balance}
+.challenge .eyebrow{font-size:14px;font-weight:700;color:var(--sun);letter-spacing:.06em}
+.challenge .on-dark{font-size:14px;padding:10px 0}
+.challenge .light{padding:11px 19px}
+#root .form{padding:clamp(23px,2.8vw,34px);gap:18px;box-shadow:0 16px 48px #1b34270c;border-color:#d9e1d7}
+.form h2{font-size:25px}
+.form label input{margin-top:7px}
+.form summary{font-size:14px}
+#resume{background:#fbfcf9;min-height:148px}
+.footlinks{font-size:14px;border-top:1px solid var(--line);padding-top:13px;color:var(--muted)}
+main:has(.intro){padding-bottom:25px!important}
+body:has(.intro) footer{display:none}
+#share{width:min(480px,94vw);padding:26px;color:var(--ink);border:0;border-radius:20px}
+#share::backdrop{background:#082a26a6}
+#share h2{font-size:23px}
+#shareStatus{font-size:13px;font-weight:600;color:var(--teal)}
+#shareStatus:empty,#diagnosis:empty,#demoComparison:empty{display:none}
+#diagnosis{font-size:14px;color:var(--muted)}
+.feedback{color:var(--ink);margin-top:4px}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks span{font-size:13px;font-weight:650;padding:5px 10px;border-radius:8px}
+.hit{background:#d9f3e3;color:#075b42}
+.miss{background:#f2f3ef;color:#525f58}
+.gain{color:#06624e}
+.ask{border-radius:12px;background:#fff3df;padding:14px 16px}
+.ask span{font-size:13px;font-weight:650;color:#824318}
+.ask h3{margin:5px 0}
+.ask p{font-size:14px}
+.feedback details{font-size:13px;line-height:1.95}
+#response{line-height:1.65}
+#root .sample-guide{padding:23px;gap:14px}
+.sample-guide p{font-size:15px;line-height:1.75}
+.sample-guide b{display:block;font-size:14px;margin-bottom:6px}
+.sample-guide .weak b{color:#955120}
+.sample-guide .rewrite{border-top:1px solid var(--line);padding-top:12px}
+.sample-guide .rewrite b{color:var(--teal)}
+.sample-guide .link{justify-self:center}
+.demo{background:#ffefd4;padding-block:6px}
+.first-demo .grid{grid-template-columns:minmax(0,1.5fr) minmax(305px,1fr)}
+.first-demo .card{gap:12px}
+.first-demo .switch{display:none}
+.timer-demo .counter{font-size:20px}
+.timer-demo .btn{min-height:34px;padding:5px 10px}
+.timer-demo .link{font-size:14px}
+.timer-demo [data-do="jumpSample"]{display:none}
+@media(max-width:830px){.timer-demo [data-do="jumpSample"]{display:inline-block}}
+@media(max-width:380px){.timer-demo .row{gap:5px}.timer-demo .link{font-size:12px}.timer-demo .btn{font-size:12px;padding:5px}.timer-demo .counter{font-size:17px}}
+.first-demo blockquote{padding:9px 12px}
+.tabs{margin-bottom:18px}
+.drill h2{font-size:clamp(22px,2.2vw,27px)}
+.drill .card>div:has(#response){gap:10px}
+.timing .counter{font-size:22px}
+.timing .row{gap:10px}
+button[data-do="review"]{color:var(--teal);background:#edf8ef;border-color:#9ebfaf}
+@media(max-width:1000px){
+ .hero .roles button{padding:6px 4px;font-size:13px}
+ .challenge{padding:20px}
+ .hero p{font-size:15px}
+ .hero .challenge p{font-size:14px}
+}
+@media(max-width:830px){
+ .intro,.first-demo .grid{grid-template-columns:minmax(0,1fr)}
+ .hero h1 br{display:block}
+ .intro{gap:22px;margin:0 auto 16px;max-width:600px}
+ .hero h1{font-size:38px;margin-bottom:10px}
+ .hero .roles{justify-content:start;gap:12px;margin-block:16px 9px}
+ .hero .roles button{font-size:14px;padding:7px 9px}
+ .hero p br{display:none}
+ .hero .challenge h2{font-size:24px;text-wrap:pretty}
+ .hero .challenge p{margin-top:10px}
+ .challenge h2{margin:6px 0 14px}
+ #top .pill{display:none}
+}
+@media(max-width:540px){
+ .hero h1{font-size:clamp(30px,8vw,38px)}
+ .hero p{font-size:14px}
+ .hero .roles{justify-content:space-between;gap:0}
+ .hero .roles button{font-size:clamp(11px,3.35vw,14px);padding:7px 4px}
+ .hero .challenge{padding:17px 18px}
+ .hero .challenge h2{font-size:21px}
+ .challenge .light{min-height:39px;padding:9px 15px}
+ .challenge .on-dark{font-size:13px}
+ #root .form{padding:18px;gap:13px}
+ #top .repo{font-size:13px;padding:4px}
+ #top>.row>.btn{font-size:13px;min-height:36px;padding:7px 10px}
+ #top{gap:6px;padding-block:10px}
+ #top .bar{gap:4px}
+ .footlinks{font-size:13px}
+ .checks{display:grid;grid-template-columns:1fr 1fr}
+ .checks span{padding:5px 8px}
+ .first-demo .card{padding:16px}
+ #root .sample-guide{padding:18px}
+ .first-demo .card>.between .pill{font-size:11px}
+ .first-demo .label{font-size:11px;letter-spacing:0}
+ .timing{gap:7px}
+}
+@media(max-width:360px){
+ #top .repo{font-size:12px}
+ #top .brand{font-size:17px;gap:5px}
+ #top .row{gap:3px}
+ .wrap{padding-inline:13px}
+ .hero .challenge{padding:15px}
+ .first-demo .card>.between{gap:4px}
+ .checks span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -123,7 +254,8 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 <main id="root" class="wrap"></main>
 <section id="paper"></section>
 <div id="toast" role="status" hidden></div>
-<footer><div class="wrap between"><span>讲清楚　/　面试练习室</span><span>本地处理　·　按需导出　·　无网络请求</span></div></footer>
+<dialog id="share" aria-labelledby="share-title"></dialog>
+<footer><div class="wrap between"><span>讲清楚　/　面试练习室</span><span>本地处理　·　按需导出　·　简历不上传</span></div></footer>
 <noscript>此工具需要在浏览器中启用 JavaScript。</noscript>
 <script id="seed" type="application/json">null</script>
 <script id="engine">
@@ -947,24 +1079,37 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
     return chars.slice(0, n).join('') + (chars.length > n ? '…' : '');
   };
   const renderNumber = n => String(Number(n.toFixed(6)));
-  const rounded = n => (Number(n.toFixed(4)) === n ? '' : '约') + renderNumber(n);
-  const explain = text => {
-    // Only compare two explicit percentage levels. Never turn a range into a change.
-    const s = text.replace(/％/g, '%').replace(/\s/g, '');
-    const pair = s.match(/(?:^|[^.\d+−-])(\d{1,5}(?:\.\d{1,6})?)%(?:提升到|提升至|提高到|提高至|上升到|上升至|增长到|增长至|降低到|降低至|下降到|下降至|降至|降到|增至|升至|变为|到|至|→|->)(\d{1,5}(?:\.\d{1,6})?)%(?!的?区间|的?范围)/);
-    if (!pair) return '';
-    const a = Number(pair[1]), b = Number(pair[2]);
+  const rounded = n => (Math.abs(Number(n.toFixed(2)) - n) < 1e-10 ? '' : '约') + Number(n.toFixed(2));
+  // Require two explicit, comparable units and a change verb. A window like
+  // “7 天” in front of “复购率从 12% 到 15%” must not become the main figure.
+  function compare(text) {
+    const s = text.replace(/％/g, '%');
+    const pair = s.match(/(?:^|[^.\d+−,-])(\d{1,8}(?:\.\d{1,6})?)\s*(%|毫秒|秒|ms\b|s\b|seconds?\b|万元|元|人|单|次|件|家)\s*((?:提升|提高|上升|增长|降低|下降|减少|缩短|优化|变|降|增|升|减)?[到至]|变为|→|->|to\b)\s*(\d{1,8}(?:\.\d{1,6})?)\s*(%|毫秒|秒|ms\b|s\b|seconds?\b|万元|元|人|单|次|件|家)/i);
+    if (!pair) return null;
+    const [,from,left,verb,to,right] = pair;
+    const before = s.slice(0,pair.index + pair[0].indexOf(from));
+    const after = s.slice(pair.index + pair[0].length);
+    if (/\d，$/.test(before)) return null;
+    if (/^(?:到|至|to)$/i.test(verb) && !/(?:从|由|from)\s*$/i.test(before)) return null;
+    if (/^\s*(?:的?区间|的?范围|之间|不等|波动|[\/／])/.test(after)) return null;
+    const time = u => /^(?:秒|s|seconds?)$/i.test(u) ? 1000 : /^(?:毫秒|ms)$/i.test(u) ? 1 : 0;
+    const duration = time(left) && time(right);
+    if (!duration && left !== right) return null;
+    const a = Number(from) * (time(left) || 1), b = Number(to) * (time(right) || 1);
     const diff = Number((b - a).toFixed(6));
     const direction = diff > 0 ? '增加' : '减少';
+    const label = from + left + ' → ' + to + right;
+    const unit = duration ? ' 毫秒' : left;
+    const delta = left === '%' ? ' 个百分点' : unit;
     const relative = a === 0 ? '原值为零，不能计算相对增幅。'
       : diff === 0 ? '相对变化为 0%。'
-      : '以 ' + a + '% 为基准，' + renderNumber(Math.abs(diff)) + ' ÷ ' + a +
-        ' × 100% 得到相对' + direction + '幅度' + rounded(Math.abs(diff / a * 100)) + '%。' +
-        ' 这项计算只说明变化幅度，不能单独证明由某项行动造成。';
-    return '如果 ' + a + '% 和 ' + b + '% 是同一指标的前后值，' +
-      (diff === 0 ? '两者相差 0 个百分点。' : '绝对变化是' + direction + ' ' +
-        renderNumber(Math.abs(diff)) + ' 个百分点。') + relative;
-  };
+      : '以 ' + renderNumber(a) + unit + ' 为基准，' + renderNumber(Math.abs(diff)) + ' ÷ ' + renderNumber(a) +
+        ' × 100% 得到相对' + direction + '幅度' + rounded(Math.abs(diff / a * 100)) + '%。';
+    return {label, duration, percent:left==='%', text:'若 ' + label + ' 是同一指标的前后值，' +
+      (diff === 0 ? '两者相差 0' + delta + '。' : '后者比前者' + direction + ' ' +
+        renderNumber(Math.abs(diff)) + delta + '。') + relative +
+      '单看前后值，无法把变化归因于个人。'};
+  }
 
   // A prompt, five progressively harder follow-ups and an oral scaffold per dimension.
   const coaching = [
@@ -1015,27 +1160,111 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
     }
   ];
 
+  // Point out the first claim an interviewer can test, without inventing duties.
+  function contribution(s) {
+    if (/(?:并非|没有|未曾|并未|未|不)(?:直接|本人|亲自)?(?:参与|主导|负责|经手|带领)/.test(s)) return {
+      excluded:true,
+      ask:'哪一步不在你的职责内？哪些细节是你亲自核对过的？',
+      probe:'如果追问你没参与的环节，能否说明需要向谁核实？',
+      cue:'我能确认的事实 → 信息来源 → 职责边界',
+      oral:'我能核实的是【事实】，依据是【记录】。至于【没参与的环节】，我需要向【相关人员】确认。'
+    };
+    if (/协助|配合|参与|协同|合作|共同|collaborated|assisted|contributed|supported/i.test(s)) return {
+      ask:'你参与了哪一步？把你交出去的东西和团队最后的成绩分开讲。',
+      probe:'交到你手上时是什么样的？经过你这一手，具体多了什么？',
+      cue:'协作范围 → 我做的改变 → 由谁接手',
+      oral:'这件事我参与的是【环节】。我接到【原材料】，做了【一个动作】，交给【接手人】核对。后续【环节】由团队其他成员负责。'
+    };
+    if (/主导|牵头|全权|带领|统筹|\bled\b/i.test(s)) return {
+      ask:'你能独自拍板哪件事？哪件事还要和别人商量？',
+      probe:'如果有人不同意你的选择，最终按什么依据定下来？',
+      cue:'权限 → 一个决定 → 理由 → 批准人',
+      oral:'我能决定的是【范围】。当时还有【备选】，考虑到【约束】我选了【实际方案】。超出权限的【事项】由【实际决策人】确认。'
+    };
+    if (/课程|社团|校园|实习|作业|毕业|志愿|竞赛|答辩/.test(s)) return {
+      ask:'如果只能展示一页作品，你会指着哪处说“这里是我改的”？',
+      probe:'选一处修改。修改前后各是什么样，为什么改？',
+      cue:'任务要求 → 修改前后 → 反馈或验证',
+      oral:'当时要交【作品】。我发现【具体问题】，把【原做法】改成【新做法】。可以通过【版本差异、演示或反馈】看到这次修改。'
+    };
+    if (/接口|并发|延迟|性能|数据库|压测|缓存|latency|\bAPI\b/i.test(s)) return {
+      ask:'你亲手改了哪一处？用同一个请求讲讲改动前后有什么不同。',
+      probe:'如果只撤回你改的那部分，重跑哪个用例最能看出差别？',
+      cue:'具体请求 → 我的修改 → 验证记录 → 适用范围',
+      oral:'针对【请求】，我改了【实际环节】。在【测试条件】下，我用【同一组输入】对比修改前后，核实了【结果】。暂时还不能确认【未测试场景】。',
+      example:'我改了报表接口的缓存键。原来切换月份后可能读到上个月的报表。我把月份加入键里，连续请求两个月份，逐行和原始数据核对。这组用例通过了，还没有验证高并发场景。'
+    };
+    if (/试用|签约|报价|商务|回款/.test(s)) return {
+      ask:'从接触客户到目前这一步，你推动了哪一个可以核实的决定？',
+      probe:'客户口头认可了什么，又书面确认了什么？',
+      cue:'客户顾虑 → 我做的核对 → 客户的下一步',
+      oral:'客户担心【问题】，我核对了【事实】。随后客户确认【具体行动】，仍待确认的是【后续事项】。'
+    };
+    return null;
+  }
+
+  // Teach the distinction most likely to be lost when a short claim is retold.
+  function evidence(s, pair, number) {
+    const pct = s.match(/\bP(90|95|99(?:\.9)?)\b/i);
+    if (pair?.duration || (!pair && /延迟|耗时|响应时间|延时|毫秒|latency|\d\s*ms\b/i.test(s))) {
+      const stat = pct ? 'P' + pct[1] : '耗时';
+      return {
+        ask:'算' + (pct ? ' ' + stat + ' ' : stat) + '时，从哪一步计到哪一步？超时请求算进去了吗？',
+        probe:'如果优化后只保留成功请求，慢请求都超时了，这个指标会怎样变？',
+        audit:(pct ? stat + ' 是把请求耗时从小到大排列，在 ' + pct[1] + '% 位置附近读到的值。它不能代表平均值或每个用户。' : '区分一次实测、平均耗时和慢请求的耗时。') +
+          '固定并发量、请求类型和缓存状态，同时报告超时率。',
+        cue:'计时起止 → 测试条件 → 延迟分布 → 超时率',
+        example:'我用同一批请求回放，发现平均耗时变短，但最慢的那批仍要等。按缓存命中情况拆开后，首次查询的等待时间几乎没变。所以我只报告了已命中请求的改善。'
+      };
+    }
+    if (pair?.percent) return {
+      ask:'“' + pair.label + '”相差几个百分点？和相对变化有什么区别？',
+      probe:'两期的分母分别包含什么？如果第二期只留下更容易成功的样本，结论还成立吗？',
+      audit:'先写出两期的分子和分母，检查入选规则、去重和观察时长。两个百分比相减得到百分点，再用差值除以非零的原值才是相对变化。',
+      cue:'分子和分母 → 百分点 → 相对变化 → 其他解释'
+    };
+    if (!pair && number && /个百分点|[%％]/.test(number)) return {
+      ask:'“' + number + '”是最后的水平、相对变化，还是两个比率的差？',
+      probe:'能从记录还原比较基准吗？缺少基准时，哪句结论需要收回？',
+      audit:'只报一个数，先核实它的含义。举例，原来是 20%，相对提高 10% 后是 22%，提高 10 个百分点后是 30%。只知道“提高 10%”无法反推实际前后值。',
+      cue:'原始表述 → 单位 → 比较基准 → 未知项'
+    };
+    if (/QPS|TPS|吞吐量|每秒请求/i.test(s)) return {
+      ask:'峰值能维持多久？达到这个吞吐量时，延迟和错误率分别怎样？',
+      probe:'把重试也算进请求数，会不会让吞吐量看似变高？',
+      audit:'先区分发出的请求和成功完成的请求。固定统计时段、并发、机器配置和请求类型，把稳定吞吐量与瞬时峰值分开。',
+      cue:'统计窗口 → 成功数 → 延迟和错误率 → 资源成本'
+    };
+    if (!number) return {
+      ask:'不用增长数字，你能用什么证明这项工作确实完成了？',
+      probe:'若只能展示一项材料，你会用哪个版本、哪条反馈或哪次演示？',
+      audit:'没有数字也能讲清结果。把修改前后的作品放在一起，指出自己改了什么、按哪条要求核对。只有交付记录就只讲交付，别编增长率。',
+      cue:'交付物 → 验收要求 → 可见变化 → 尚未验证',
+      oral:'我交付了【作品或记录】，按【要求】核对了【具体部分】。目前能证明的是【完成或被采用的部分】，还没有证据说明【更长期效果】。'
+    };
+    return null;
+  }
+
   // A diagnosis only selects a practice direction. It is never a new résumé fact.
   function diagnose(item) {
     const s = item.text;
-    const rate = explain(s);
+    const pair = compare(s);
+    const rate = pair?.text || '';
     const figures = [...new Set((item.metrics || []).filter(m => typeof m === 'string' && m && s.includes(m)))];
-    const number = figures[0] || (s.match(/\d+(?:\.\d+)?\s*(?:%|％|万元|小时|分钟|毫秒|天|人|次|个|倍|元|ms|万)/i) || [])[0];
+    const number = pair?.label || figures.find(v=>/[%％]|个百分点|毫秒|ms\b/i.test(v)) || figures[0] ||
+      (s.match(/\d+(?:\.\d+)?\s*(?:%|％|万元|小时|分钟|毫秒|天|人|次|个|倍|元|ms|万)/i) || [])[0];
+    const owner = contribution(s), result = evidence(s,pair,number);
     const checks = [];
-    if (/主导|牵头|独立|全权|带领/.test(s)) checks.push('说明你能决定的范围。列出一个实际决定和一个仍需他人批准的事项。');
-    if (/协助|支持|配合|参与|协同|合作|共同/.test(s)) checks.push('保留协作措辞。说出你经手的步骤，不能把团队整体成果改写为个人主导。');
+    if (owner?.excluded) checks.push('保留原句中的否定措辞。没有参与的部分，不能说成自己做过的工作。');
+    else if (/协助|支持|配合|参与|协同|合作|共同/.test(s)) checks.push('保留协作措辞。说出你经手的步骤，不能把团队整体成果改写为个人主导。');
+    else if (/主导|牵头|独立|全权|带领/.test(s)) checks.push('说明你能决定的范围。列出一个实际决定和一个仍需他人批准的事项。');
     if (/目标|预计|计划|拟定|有望|预期/.test(s)) checks.push('把设定的目标和实际观测结果分开，没有验收记录时保留目标措辞。');
     if (/提升|增长|下降|降低|减少|节省|优化|提高|改善|缩短/.test(s)) checks.push('找出相同条件下的旧值和新值，并列出一个同期变化。单纯前后对比不足以说明原因。');
     if (/掌握|精通|熟悉|了解|擅长/.test(s)) checks.push('选一个你能现场演示的最小任务。说清输入、产出和一个不适用的情况，避免只报熟练程度。');
     if (/课堂|社团|毕业|课程|大赛|竞赛|校园|作业|模拟|实训/.test(s)) checks.push('保留学习或模拟环境。用作品、版本、展示反馈作证，不推断真实业务收益。');
     if (!checks.length) checks.push('找一份能说明本人动作的材料，例如版本差异、交接清单或反馈记录。没有记录的细节留待本人补充。');
-    let audit = '未识别出可直接复算的数值。可以使用可查的交付物、验收标准或反馈记录，无须补造百分比。';
-    if (number) {
-      const q = /[%％]|率|占比/.test(s) ? '说明分子、分母、去重方式和观察窗口。如果是增幅，还要说明比较基准。'
-        : /时间|耗时|延迟|时长|毫秒|分钟|小时|ms/i.test(s) ? '先说起点和终点，再区分单次、平均值和最慢的一批。检查前后工作量是否一样。'
-        : '核实单位、统计对象和起止时间。区分任务量、完成量与实际效果，检查是否重复累计。';
-      audit = '先核对“' + shorten(figures.join('、') || number, 60) + '”。' + q;
-    }
+    const audit = (number ? '先核对“' + shorten(number, 40) + '”。' : '') +
+      (result?.audit || '核实单位、统计对象和起止时间。区分任务量、完成量与实际效果，检查是否重复累计。');
     const topicChecks = [
       [/模型|算法|特征|训练集|召回率|准确率|AUC|F1|机器学习|推理/i, '比较模型时如何保证样本和评测规则可比？', '挑一个预测错误的样本，怎样判断是数据、标注还是模型问题？'],
       [/投放|营销|运营|召回活动|复购|促销|留存|推送|转化/, '哪些人有资格进入本次统计，重复触达算几次？', '如果这批用户原本就更活跃，你会怎样核实活动效果？'],
@@ -1046,7 +1275,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
       [/带领|协调|沟通|跨部门|组织|团队/, '交接时如何确认双方理解的是同一件事？', '如果两个环节都在等对方，你会先澄清什么？'],
       [/掌握|熟悉|了解|擅长|精通/, '能选择一个最小任务并当场演示这项技能吗？', '什么场景下你会考虑其他方法？']
     ].find(([pattern]) => pattern.test(s));
-    return {rate, audit, checks, number, probes: topicChecks ? topicChecks.slice(1) : []};
+    return {rate, audit, checks, number, owner, result, probes: topicChecks ? topicChecks.slice(1) : []};
   }
 
   // Each entry corresponds to a track lesson before sorting. Preserve the alignment
@@ -1177,8 +1406,8 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
     const quote = i => ['简历原句 · ' + items[i].id, items[i].text];
     const lesson = (n, i) => pad(n) + '.' + pad(i + 1);
     const topics = selectTopics(pack,profile);
-    const primary = audit.findIndex(a => a.number || a.rate);
-    const proof = primary < 0 ? 0 : primary;
+    const primary = audit.findIndex(a => a.rate);
+    const proof = primary < 0 ? Math.max(0,audit.findIndex(a => a.number)) : primary;
 
     add(0, '第一天，只练清楚一件事',
       ['今天的任务', '面向' + role + '，用一次亲自参与的行动回答“你具体做了什么”。打开 Q01，保留第一次回答，最后对照重答。'],
@@ -1265,17 +1494,31 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
         ['连续追问',five.map((q,j) => (j+1) + '. ' + q).join('\n')],
         ['验收与补练',coaching[d].evidence + ' 答不出时读 ' + lessonId + '，再回到 ' + id + '。']);
     }
+    function focusFor(a,d) {
+      const c = coaching[d], target = d === 0 ? a.owner : d === 3 ? a.result : null;
+      const stem = target?.ask || (d === 3 && a.number ? '“' + shorten(a.number,28) + '”统计了什么？怎样排除重复累计？' : c.ask);
+      return {stem, cue:target?.cue || c.cues, oral:target?.oral || c.oral, probe:target?.probe, example:target?.example};
+    }
     function personal(i,d) {
       const a = audit[i], c = coaching[d];
-      const stem = d === 3 && a.number ? '请解释“' + shorten(a.number,28) + '”的统计口径和证据。' : c.ask;
-      const probe = d === 3 && a.rate ? ['绝对变化与相对变化分别是多少？'] : [];
-      const path = [c.prompts[0], ...probe, ...a.probes, c.prompts[2], c.prompts[4]];
+      const focus = focusFor(a,d);
+      const path = [focus.probe || c.prompts[0], a.probes[0] || c.prompts[1],
+        c.prompts[2], a.probes[1] || c.prompts[3], c.prompts[4]];
+      // Keep the public challenge, practice log, book 07 and first mock in sync.
+      if (profile.demo && i === 0 && d === 0) {
+        const intro = globalThis.studioChallenge;
+        const sample = intro.example(profile.track);
+        return ask(i,d,intro.prompt(profile.track),'个人动作 → 判断依据 → 结果 → 不能证明的部分',
+          '虚构示范 · 仅学习表达方式\n' + sample.strong, path, lesson(6,i),
+          ['第一稿', sample.weak]);
+      }
       const advice = d === 3 ? a.rate || a.audit : d === 0 ? a.checks[0] : c.test;
-      const example = worked[profile.track]?.[d] || c.example;
+      const example = focus.example || worked[profile.track]?.[d] || c.example;
       const extra = topics.find(t => t.matched===i);
       const bridge = extra ? '可以对照 ' + lesson(2,topics.indexOf(extra)) + ' 的“' + extra.title + '”，区分实际做法与备选方法。' : '';
-      ask(i,d,'针对“' + subject(i,40) + '”，' + stem,c.cues,
-        '虚构示范 · 仅学习表达方式\n' + example + '\n回到简历原句 · ' + advice + '\n口述提纲（只填已确认事实）\n' + c.oral, path, lesson(6,i),
+      ask(i,d,'针对“' + subject(i,40) + '”，' + focus.stem,focus.cue,
+        '回到简历原句 · ' + advice + '\n口述提纲（只填已确认事实）\n' + focus.oral +
+        '\n虚构示范 · 仅学习表达方式\n' + example, path, lesson(6,i),
         bridge && ['相关课节', bridge]);
     }
     items.forEach((item,i) => {
@@ -1284,13 +1527,13 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
         /故障|异常|排查|纠错|风险|失败|投诉/.test(item.text) ? 2 :
         /选择|取舍|决策|选型|比较|权衡/.test(item.text) ? 4 :
         /协助|参与|负责|主导/.test(item.text) && counts[0] <= counts[1] ? 0 : 1;
-      const c = coaching[d];
+      const c = coaching[d], focus = focusFor(a,d);
       const relevant = topics.map((t,k)=>t.matched===i ? lesson(2,k) + '  ' + t.title : '').filter(Boolean);
       add(6,anchor(i),quote(i),['需要核实',a.checks.join('\n')],
         ['结果依据',a.audit],['按原句试算',a.rate],
         ['岗位补课 · 关联词仅作学习线索',relevant.join('\n')],
-        i===0 && proof!==0 && ['接着核对数字','下一条含数字的经历在 ' + lesson(6,proof) + '。先确认单位和比较对象，再核实数字能支持的结论。'],
-        ['练习问题',c.ask + ' 用“' + c.cues + '”组织回答。'],
+        i===0 && proof!==0 && ['接着核对数字','到 ' + lesson(6,proof) + ' 核对数字。先确认单位和比较对象，再核实数字能支持的结论。'],
+        ['练习问题',focus.stem + ' 用“' + focus.cue + '”组织回答。'],
         ['练完检查',c.test + ' 对照 ' + lesson(7,i) + ' 的追问。需要更多讲解时读 ' + fallback[d] + '。']);
       personal(i,d);
     });
@@ -1366,7 +1609,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 (function(g){
   'use strict';
   const rx = {
-    tech:/后端|前端|全栈|模型开发|大语言模型|技术研发|开发了|开发工程|研发工程|软件工程|测试工程|运维工程|算法|深度学习|数据工程|大模型|编程|程序员|架构师|机器学习|多模态|智能体|人工智能|爬虫|[a-z]+开发|代码|数据库|接口开发|(?:^|[^a-z])(?:langchain|llms?|rag|javascript|typescript|python|java|software|developer|programmer|machine learning|data (?:engineer|scientist)|apis?|backend|frontend|back-end|front-end|full[ -]?stack|devops|sql|kubernetes|microservices?|latency)\b/i,
+    tech:/后端|前端|全栈|模型开发|大语言模型|技术研发|开发了|开发工程|研发工程|软件工程|测试工程|运维工程|算法|深度学习|数据工程|大模型|编程|程序员|架构师|机器学习|多模态|智能体|人工智能|爬虫|[a-z]+开发|代码|数据库|接口(?:开发|延迟|响应|耗时|性能|压测)|压测|QPS|P9[59]|高并发|(?:^|[^a-z])(?:langchain|llms?|rag|javascript|typescript|python|java|software|developer|programmer|machine learning|data (?:engineer|scientist)|apis?|backend|frontend|back-end|front-end|full[ -]?stack|devops|sql|kubernetes|microservices?|latency)\b/i,
     product:/产品经理|产品设计|需求分析|产品助理|产品负责人|原型|产品规划|用户研究|竞品分析|需求评审|产品迭代|\b(?:prd|product (?:manager|management|designer|owner|lead)|user research|prototype|usability|roadmap|ux design)\b/i,
     operations:/会员|活动策划|运营|增长|留存|复购|新媒体|用户召回|私域|社群|投放|拉新|电商|转化率|获客|\b(?:growth|operations|retention|activation|conversion|marketing|campaigns?|social media|e-commerce|acquisition)\b/i,
     sales:/大客户|销售|商务拓展|渠道经理|客户经理|售前|拜访|签约|商机|回款|续约|客户成功|\b(?:sales|account (?:executive|manager)|business development|prospecting|customer success|renewals?|leads?|sales pipeline|closed \d+ deals?|prospects?)\b/i
@@ -1528,16 +1771,261 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
   g.studioProfile={parseResume,sample,labels,validateCourse,clean,maskOrganizations};
 })(globalThis);
 ;
-const shell=["\u003c!DOCTYPE html>\n\u003chtml lang=\"zh-CN\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003cmeta name=\"referrer\" content=\"no-referrer\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'\">\n\u003ctitle>讲清楚 · 面试练习室\u003c/title>\n\u003cstyle id=\"skin\">","\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cheader>\u003cdiv id=\"top\" class=\"wrap\">\u003c/div>\u003c/header>\n\u003cmain id=\"root\" class=\"wrap\">\u003c/main>\n\u003csection id=\"paper\">\u003c/section>\n\u003cdiv id=\"toast\" role=\"status\" hidden>\u003c/div>\n\u003cfooter>\u003cdiv class=\"wrap between\">\u003cspan>讲清楚　/　面试练习室\u003c/span>\u003cspan>本地处理　·　按需导出　·　无网络请求\u003c/span>\u003c/div>\u003c/footer>\n\u003cnoscript>此工具需要在浏览器中启用 JavaScript。\u003c/noscript>\n\u003cscript id=\"seed\" type=\"application/json\">","\u003c/script>\n\u003cscript id=\"engine\">\n","\n\u003c/script>\n\u003c/body>\n\u003c/html>\n"];
-const projectFiles={"README.md":"# 讲清楚 · 面试练习室\n\n用一份简历生成可以带着你练的网页和 11 册教材。中文界面，本地运行，无需登录、安装或配置 AI。\n\n## 第一次用\n\n1. **打开**　收到「面试练习室-分享版.html」就直接用浏览器打开。若从 GitHub 获取，点 **Code → Download ZIP**，解压后双击 **index.html**。建议使用新版 Chrome 或 Edge。\n2. **生成**　粘贴一段经历，或导入 Word（.docx）、TXT、Markdown，点 **生成我的练习室**。PDF 请先复制文字，扫描件请先识别。目标岗位选填。\n3. **开练**　点 **开始今天的练习**。遇到不会的题，点 **去补课**，读完选 **返回原题**。用 **导出 → 下载个人资料包 ZIP** 一次带走教材和练习进度。\n\n没有准备好简历？点 **一键试练**，立即用虚构的会员运营经历开练。点 **换成我的简历** 返回。\n\n## 发给朋友，只发分享版\n\n| 操作 | 文件里有什么 | 可以发给别人吗 |\n| --- | --- | --- |\n| 分享空白版 | 空白工具、虚构示例、内置知识课 | 可以。对方用自己的简历开始 |\n| 保存个人版 | 已选经历、岗位、回答、自评和进度 | 仅自己保管 |\n| 下载个人资料包 | 个人网页、整套 PDF、Word 和 Markdown 分册 | 仅自己保管 |\n\n练完点 **保存个人版**，下次直接打开新下载的文件。原文件不会自动更新。要交给下一位使用者，请选 **换简历 → 清空，换一份简历**。这会清空当前页面，不会删除设备上已经保存的文件。\n\n## 隐私和边界\n\n- 解析、排课和导出都在浏览器中完成。页面不录音、不上传简历、不依赖外部脚本，也不把进度写入本地存储。\n- 请先删除客户信息和商业机密。工具会尝试过滤姓名、联系方式、证件、地址和机构全称，可能漏识别或误遮挡。**自己输入的笔记和确认回答会原样保存**。导出前请核对，不要公开个人版、个人资料包或截图。\n- 个人文件未加密。共享设备请只用虚构示例。不要把真实简历、生成文件或个人信息提交到 GitHub、Issue、公共任务或构建日志。\n- 投稿前若改动了工具，请用空白版本重新测试。分享版不包含你这次输入的内容，但无法移除开发者写进源码的内容。\n\n## 有哪些练习\n\n- 两周计划从讲清个人贡献开始。每题可以跟读、看关键词复述、脱稿，再接五轮追问。可选 30 秒、90 秒、3 分钟。只有你主动确认的回答才会收入第 07 册。\n- 首测 30 分钟，换题复测 45 分钟。两次各 5 题，对照证据自评。0 分为说错或缺依据，1 分能说明做法，2 分能举例并回应追问。分数只用于安排补练。\n- 根据简历及选填岗位匹配软件与算法、产品、增长运营、销售商务或通用应届课程。方向不对时，可在 **调整课程方向与重点** 手动选择。每批最多 24 条经历，可分批生成。岗位案例为虚构教学材料，不能当作个人业绩。\n- 无需模型即可完整练习。可选功能仅用于给追问排序。确认题目没有敏感信息后，可手动复制给信任的模型。程序只接受 1 至 5 各一次的排列，错误输出会被拒绝。\n\n## 教材与导出\n\n| 编号 | 内容 |\n| --- | --- |\n| 00、01 | 学习计划、经历全景和个人贡献 |\n| 02 至 05 | 岗位原理、异常处理、方案取舍、指标和方法 |\n| 06、07 | 逐句拆解、参考思路、追问与本人确认的回答 |\n| 08 | 实战任务、虚构案例和解答 |\n| 09、10 | 两轮模拟、评分依据、考前速查 |\n\nPDF 有分册书签，正文为图片。需要可搜索文字时，选 **打印或保存文字版 PDF** 或导出 Word。内存有限时可分册下载。浏览器预览如限制下载，请在电脑上打开原始 HTML。\n\n## 开发与验证\n\n直接使用只需一个 HTML 文件。开发版在 src 目录中维护模块。使用 Node.js 20+ 在仓库根目录运行下列命令。\n\n```sh\nnode build.cjs\nnode test.cjs\nnode --test\n```\n\n网页「源码与说明」下载的是自包含版本，完整源码都嵌在 index.html 中。这个小包无需构建，直接运行 node test.cjs 即可检查。所有测试数据均为虚构示例。\n","test.cjs":"'use strict';\nconst assert = require('node:assert/strict');\nconst fs = require('node:fs');\nconst html = fs.readFileSync(__dirname + '/index.html','utf8');\nassert.ok(html.includes('id=\"seed\" type=\"application/json\">null\u003c/script>'),'只允许分发空白版本');\nconst core = html.split('\u003cscript id=\"engine\">')[1].split('const shell=')[0];\nnew Function(core)();\nconst {sample,parseResume,labels,validateCourse}=studioProfile;\nassert.equal(parseResume(sample).track,'operations');\nassert.throws(()=>parseResume(''));\nassert.throws(()=>parseResume('邮箱：nobody@example.invalid'));\nassert.ok(!JSON.stringify(parseResume('负责处理会员服务，联系方式为 nobody@example.invalid')).includes('example.invalid'));\nconst data=validateCourse(buildCourse(parseResume(sample)));\nassert.ok(data.books[6].lessons[0].parts.some(p=>p.text.includes('5 个百分点')));\nassert.ok(studioFiles.markdown(data.books).includes('06.01'));\nassert.ok(studioFiles.makeDocx(data.books).size>20000);\nfor(const t of Object.keys(labels))for(const n of [1,4,24]){\n const profile=parseResume(Array.from({length:n},(_,i)=>'项目 '+i+'，参与跨部门沟通，记录完成率从 40% 到 50% 的变化。').join('\\n'),'',t);\n const {books,questions}=validateCourse(buildCourse(profile));\n assert.equal(profile.items.length,n);\n assert.equal(books.length,11);\n assert.equal(books[6].lessons.length,n);\n assert.equal(books[7].lessons.length,questions.length);\n assert.ok(profile.items.every(it=>questions.some(q=>q.itemId===it.id)));\n assert.equal(new Set(questions.filter(q=>q.prompt.startsWith('换题推演')).map(q=>q.dimension)).size,5);\n assert.ok(questions.every(q=>new Set(q.followups).size===5));\n}\nconsole.log('通过：5 个岗位方向 × 3 种简历长度，题课对应、两场模拟与文件生成。');\n",".gitignore":"# Personal interview exports and local files\n*.pdf\n*.zip\n*.docx\n*.doc\n*.txt\n*.json\n*.md\n!README.md\n*.html\n!index.html\n.env*\nnode_modules/\n.private/\n.DS_Store\n"};
+// Highlight evidence in the user's answer. Never infer ownership or give a score.
+(() => {
+  'use strict';
+  const labels = ['本人动作', '做法与取舍', '结果证据', '核验与边界'];
+  const team = /我们|小组|团队|同事|\b(?:we|our team|my team)\b/i;
+  const hypothetical = /计划(?:要|在|于|将|提升|提高|降|增|减|优化)|预计|预期|目标(?:是|为|值|达到|提高|提升)|打算|有望|争取|假设|如果|希望|接下来|我会|我将|\b(?:would|could|will|target|aim|plan|expect|hope|if)\b/i;
+  const denial = /不(?:是|曾|负责|确定|清楚|知道|记得|能证明)|没有|没能|并非|不曾|无法|缺乏|缺少|忘了|(?:没|未)(?:曾|经|能|做|主导|设计|验证|用|负责|检查|复核|核对|参与|达|提高|提升|交付)|\b(?:not|never|no|without|cannot|didn['’]t|can['’]t)\b/i;
+
+  // Match the actor separately from the verb. A teammate mentioned as a
+  // recipient after the verb is different from a teammate doing the work.
+  const firstPerson = /我(?!们|方|的团队|的小组)|本人/;
+  const englishAct = /\bI\s+(?:(?:personally|first|then|also|independently|was responsible for)\s+){0,2}(?:built|wrote|created|designed|implemented|chose|replaced|tested|reviewed|checked|verified|measured|compared|interviewed|fixed|deployed|delivered|submitted|launched|reduced|increased|split|grouped|organized|led|analy[sz]ed|used|ran|added|changed|removed|switched|introduced|drafted|collected|prepared|identified|negotiated|managed|developed|reworked|filtered|updated|deduplicated|tracked|audited|debugged|refactored)\s+\S+/i;
+  const acts = /设计|开发|实现|编写|重写|重构|拆分|排查|筛选|整理|去重|分组|搭建|配置|上线|发布|提交|交付|交给|发给|提出|决定|选择|选用|放弃|改用|制定|修改|调整|合并|修复|定位|优化|分析|维护|拆解|接入|建立|标注|标记|标出|列出|收集|汇总|统计|抽查|对照|测试|验证|复核|核查|核对|回滚|暂停|恢复|处理|协调|组织|访谈|调研|联系|跟进|回访|约定|谈判|说服|起草|撰写|画出|培训|讲解|演示|部署|检查|测量|测算|筛出|删除|分成|写了|做了|搭了|改了|跑了|查了|加了|改成|负责/;
+  const generic = /^(?:我|本人)(?:个人|自己|当时|亲自|独立|主要|具体|直接|也|曾|来|还|就|负责)*(?:做了|优化了?|负责了?|处理了?|组织了?|协调了?)?(?:整个|一些|很多|几项|这个|这项|相关|各种|不少|了|过|全部|的|一个)*(?:事情|工作|优化|业务|活动|运营|项目|方案|内容|任务|部分|配合|沟通|一下|改进|推进|很多事|东西|一切|贡献|所有工作)?$|(?:相关的?事情|相关的?工作|做了很多)$|^I (?:did|led|managed|built) (?:it|everything|the project|the work)$/i;
+  function personalAction(c) {
+    if (generic.test(c)) return null;
+    const actor = c.match(firstPerson);
+    if (!actor) return c.match(englishAct);
+    const rest = c.slice(actor.index + actor[0].length, actor.index + 45);
+    const verb = rest.match(acts);
+    if (!verb || verb.index > 22 || team.test(rest.slice(0, verb.index))) return null;
+    if (/^(?:的|觉得|认为|认为是|知道|听说|看见|看到|建议|认为应该|需要|应该|让|请|希望)/.test(rest)) return null;
+    if (/^负责的(?:同事|团队|小组|人|部门)/.test(rest)) return null;
+    const object = rest.slice(verb.index + verb[0].length).replace(/^[了过]/, '').trim();
+    return object.length >= 2 || /(?:把|将|按|对).{2,}/.test(rest.slice(0, verb.index)) ? actor : null;
+  }
+
+  const method = /(?:按(?!时|期|照计划)(?:照)?|基于|通过|依据|根据|使用|采用|改用|借助|利用|而非|换成|改为|放弃|取代|相比|权衡|优先|为了避免|考虑到|受限于|出于|由于|因为|所以|因此).{2,20}|(?:用|以).{1,12}(?:作为|代替|做|来|进行|分析|筛选|去重|分组|统计|实现|核对|检查|复核|处理|整理|定位)|先.{2,18}(?:再|然后|最后).{2,12}|(?:再将|再把|再按|再核对|再检查|然后|随后|接着).{2,14}|\b(?:using|via|by \w+ing|because|instead of|rather than|based on|due to|so that|to avoid|I (?:used|chose|compared|switched to))\s+\S+.{0,16}/i;
+  // Numbers alone may be dates, job tenure or version numbers. Require a
+  // measured shift, a count with a unit, or an observable delivered result.
+  const change = /提升|提高|上升|下降|增长|增加|减少|缩短|降低|节省|节约|缩减|降至|降到|升至|升到|增至|增到|压到|达到|恢复到|修复|排除|解决|挽回|追回|成交|签下|新增|留住|找回|回收|筛出|标出|发现|拦截|交付|产出|获得|reduced|increased|grew|rose|saved|decreased|dropped|fell|cut|fixed|resolved|closed|won|delivered|improved|eliminated|recovered/i;
+  const value = /\d{1,7}(?:[.,]\d{1,4})?\s*(?:[%％]|个?百分点|倍|万元?|元|人|条|单|次|份|个|家|笔|页|项|例|件|张|名|天|小时|分钟|秒|毫秒|ms\b|s\b|hours?\b|minutes?\b|seconds?\b|points?\b|users?\b|orders?\b|errors?\b|tickets?\b|cases?\b|customers?\b)/i;
+  const shifted = new RegExp('(?:' + change.source + ')[^\\d]{0,18}' + value.source, 'i');
+  const measured = new RegExp(/(?:率|耗时|复购|转化|营收|收入|延迟|时长|准确度|销量|订单数|人数|满意度|覆盖|留存|回款|conversion|retention|latency|accuracy)\s*(?:是|为|达|有|共|仅|为期|was|is|of|at|reached)?\s*/.source + value.source, 'i');
+  const compared = /(?:从|由|from\s+)\s*\d[\d.,]*[^\d年月日]{0,10}(?:到|至|变为|变成|→|->|to\s+)\s*\d[\d.,]*(?![\d年月日])/i;
+  const yearRange = /(?:19|20)\d{2}\s*(?:到|至|→|->|to)\s*(?:19|20)\d{2}\b/i;
+  const observed = /(?:只生成|仅生成|只剩|还剩|只有|仅有|记录显示|实测|实际完成)\s*\d+\s*(?:人|例|次|条|笔|单|份|个|项|件|名|家)/;
+  const delivered = /(?:通过了?|完成了?|获得了?).{0,8}(?:验收|评审|签收|批准|签约|认证|客户确认)|(?:客户|用户|同事|主管|导师|老师|负责人|团队|对方|评委|业务方|门店).{0,8}(?:签收|采纳|确认收到|签约|开始使用|验收|续约|采用|批准|认可|邮件确认)|(?:提交|交付|交给|发给|发布|上线|产出|交出|整理出|提供了).{0,14}(?:清单|名单|工单|表格|报表|报告|原型|文档|流程图|手册|脚本|看板|版本|方案|规范|清册|记录|功能|复盘|模板|表单)|(?:报告|清单|名单|文档|原型|报表|方案|脚本|版本|模板|功能|表格|看板).{0,7}(?:交给|发给|提交给|被采纳|获批|上线|通过验收|投入使用)|\b(?:approved by|accepted by|signed off by|adopted by|delivered (?:a |the )?(?:report|prototype|dashboard|script|list)|passed (?:acceptance|review|tests)|(?:client|team|customer) (?:approved|adopted|accepted|signed))\b/i;
+  const verification = /(?:核对|对照|抽查|复核|查阅|交叉检查|比对|回放|核验|抽样|复算|复测|复查|重跑|复现|查了|检查了?|验证了?).{0,17}(?:记录|日志|名单|订单|数据|结果|回执|清单|发票|反馈|编号|报表|明细|样本|工单|接口|账单|单据|用例|原件|截图|问卷|签名|交付物|需求|证据|指标|时长|转化率|准确率|错误率|复购率|异常|版本|报价|学号|告警|代码|行为|时间|金额|人数|来源|信息|表格|原文|文件|表单|差异|\d+\s*[名个条笔人份单页家次项例件])|(?:对照组|实验组|控制组|同口径|同一口径|相同口径|同一批|同批次|以.{1,10}为分母|分母(?:是|为|取)|统计范围(?:是|为)|回归测试|交叉验证|A\s*\/\s*B\s*测试|本人确认)|\b(?:verified|cross.checked|audited|checked|reviewed|compared|retested|tested|validated|measured|reconciled)\s+.{0,25}\b(?:logs?|records?|receipts?|orders?|results?|samples?|data|reports?|entries|invoices?|metrics?|tests?|cases?|baseline|tickets?|accounts?)\b|\b(?:control group|matched cohort|same cohort|A\/B test|regression test)\b/i;
+  // Explicit limits can be valuable even when phrased as negatives.
+  const boundary = /(?:不能|无法|难以|没法|尚不能|不敢|没有办法)(?:直接|完全|单独|据此|仅凭.{0,6})?(?:排除|证明|归因|断定|确认|保证|代表|推断|说明|全归功|算成交).{0,20}|(?:仅限于|只统计|仅统计|只覆盖|仅覆盖|只适用于|只代表|只说明|不包含|不包括|未计入|不计入|不代表|不能算作|不归我负责|不属于我的职责|由同事负责|由团队负责|可能受|还有.{1,6}影响|样本仅|样本只有|只是原型|尚未上线|还没上线|尚未签约|还没签约|未设对照组|没有对照组).{0,16}|\b(?:cannot|can['’]t|could not|couldn['’]t|does not|did not)\s+(?:rule out|attribute|prove|establish|demonstrate)\s+\S+|\b(?:limited to|only measured|only included|may have affected|may have been affected by|outside my role|correlation only)\b/i;
+
+  const follow = [
+    ['如果只讲你亲手做的那一步，你把什么交给了谁？', '把一个集体动作改写成“我做了什么，谁接着做了什么”，只写亲历的部分。'],
+    ['当时你根据什么选了这个办法，放弃了哪种替代方案？', '补一条真实限制，说明为什么选这个办法、放弃了什么。'],
+    ['做完以后，谁能从哪份交付物或记录里看到变化？', '有数据就补基准和结果，没有数字就说交付了什么、谁验收了。'],
+    ['你怎么核对这个结果，哪些影响还不能排除？', '补一个实际核对动作或适用范围，没验证过的部分就明确说不知道。']
+  ];
+  const order = new Map([
+    ['个人贡献', [0, 2, 1, 3]], ['过程还原', [1, 0, 2, 3]],
+    ['异常处理', [1, 3, 0, 2]], ['结果证据', [2, 3, 0, 1]], ['方法取舍', [1, 3, 0, 2]]
+  ]);
+  const tailored = new Map([
+    ['个人贡献', ['如果换掉你，团队会少掉哪一次判断或哪份交付？', '分别说清你和接手人做的事情，别把集体结果全归到自己身上。']],
+    ['过程还原', ['上一环节交来什么，你先检查哪一项，之后又交出了什么？', '选一次真实输入，按处理顺序讲到下一个人接手。']],
+    ['异常处理', ['第一次发现异常时，你先暂停了哪一步，又怎么确认恢复了？', '从一个可观察的信号说起，补上处理顺序和一次复查。']],
+    ['结果证据', ['这个结果和什么基准比较，原始记录在哪里？', '补上统计范围、前后变化或能让别人复核的实际交付。']],
+    ['方法取舍', ['什么限制让你放弃了另一种做法？', '讲清两个可选方案、一个真实约束和你愿意承担的代价。']]
+  ]);
+
+  function excerpt(clause, match) {
+    // Preserve the exact text, including internal whitespace, without slicing emoji.
+    const prefix = Array.from(clause.slice(0, match.index)).length;
+    const chars = Array.from(clause);
+    const start = Math.max(0, Math.min(prefix - 5, chars.length - 34));
+    return chars.slice(start, start + 34).join('').trim();
+  }
+
+  function review(text, dimension) {
+    const checks = labels.map(label => ({label, hit: false, quote: ''}));
+    const clauses = String(text ?? '').slice(0, 5000)
+      .split(/[。！？!?；;，\n\r]+|[.,](?!\d)/u).map(s => s.trim()).filter(Boolean);
+    let collective = false;
+    function mark(i, clause, match) {
+      if (!match) return;
+      // Prefer another supporting fragment when several checks cite the same line.
+      if (checks[i].hit && !checks.slice(0, i).some(c => c.quote === checks[i].quote)) return;
+      const quote = excerpt(clause, match);
+      if (checks[i].hit && checks.slice(0, i).some(c => c.quote === quote)) return;
+      checks[i] = {label: labels[i], hit: true, quote};
+    }
+    for (const c of clauses) {
+      collective ||= team.test(c);
+      if (/[【】]|\{\{/.test(c) || hypothetical.test(c)) continue;
+      mark(3, c, c.match(boundary));
+      if (denial.test(c)) continue;
+      mark(0, c, personalAction(c));
+      mark(1, c, c.match(method));
+      mark(2, c, (!yearRange.test(c) && c.match(compared)) || c.match(shifted) || c.match(measured) || c.match(observed) || c.match(delivered));
+      mark(3, c, c.match(verification));
+    }
+    const priority = order.get(dimension) || [0, 1, 2, 3];
+    const missing = priority.find(i => !checks[i].hit);
+    let prompt = follow[missing];
+    if (missing === undefined) {
+      prompt = ['换一个条件，这个做法会在哪种情况下失效？', '试着脱稿再讲一遍，保留最关键的个人动作、依据和限制。'];
+    } else if (missing === 0 && collective) {
+      prompt = ['你说到团队的工作，其中哪一步是你亲手完成的？', '把“我们”拆开，用“我做了……，同事负责……”讲清分工。'];
+    } else if (missing === priority[0] && tailored.has(dimension)) {
+      prompt = tailored.get(dimension);
+    }
+    return {checks, next: prompt[0], tip: prompt[1]};
+  }
+  globalThis.studioFeedback = Object.freeze({review});
+})();
+;
+// Fictional first-question practice. Keep examples separate from personal profiles.
+globalThis.studioScenarios = [
+  {
+    track: 'operations', role: '会员运营', label: '会员运营',
+    headline: '会员 7 日复购率从 12% 升至 15%',
+    resume: [
+      '参与门店回访，会员 7 日复购率从 12% 升至 15%。',
+      '负责核对两期名单，按会员编号去重，保留未接通的会员，每期均为 100 人。',
+      '对照订单核实回访开始后 7 日内复购的会员人数，前期 12 人，后期 15 人，未设对照组。'
+    ].join('\n'),
+    weak: '我们做了会员回访，效果挺好的，复购率也有提升。',
+    strong: '我负责核对回访名单。只算接通的人会漏掉一部分会员，所以我按会员编号去重，保留每期全部 100 人。我核对了 7 日内的订单，复购人数从 12 人变为 15 人，复购率提高了 3 个百分点。没有对照组，不能全归功于回访。'
+  },
+  {
+    track: 'tech', role: '后端开发工程师', label: '后端研发',
+    headline: '同一笔订单并发提交 20 次，只生成 1 笔',
+    resume: [
+      '优化后端下单接口，同一笔订单并发提交 20 次，只生成 1 笔。',
+      '发现两个请求可能同时查不到订单，在数据库给请求号加唯一约束，重复提交时返回原订单号。',
+      '在测试环境核对返回的订单号与数据库记录，尚未上线。'
+    ].join('\n'),
+    weak: '我做了接口优化，也测了重复下单的情况，效果还不错。',
+    strong: '我负责改下单接口。两个请求可能同时查不到订单，所以我在数据库给请求号加了唯一约束，重复提交就返回原订单号。我在测试环境并发提交同一笔订单 20 次，核对返回的订单号都相同，库里只有 1 笔。还没上线。'
+  },
+  {
+    track: 'product', role: '产品经理', label: '产品经理',
+    headline: '改期原型测试中，5 人有 4 人找不到原预约',
+    resume: [
+      '参与用户研究，改期原型测试中，5 人有 4 人找不到原预约。',
+      '发现新时段已满时，页面只提示改期失败，负责把原预约时间和“原预约仍有效”写进失败页。',
+      '请另外 5 人用新版原型做同一任务，观察记录显示 5 人都能指出原预约时间，尚未上线。'
+    ].join('\n'),
+    weak: '我根据用户反馈优化了改期流程，第二轮测试表现更好。',
+    strong: '我发现改期失败时，5 人里有 4 人找不到原预约。页面只提示失败，没说旧名额还在不在。所以我加了原预约时间和“原预约仍有效”。我请另外 5 人做同一任务，记录显示 5 人都能指出时间。这只是原型测试，还没上线。'
+  },
+  {
+    track: 'sales', role: '销售顾问', label: '销售商务',
+    headline: '客户开口就要降价，最后同意先在 2 家门店试用',
+    resume: [
+      '跟进销售商机，客户开口就要降价，最后同意先在 2 家门店试用。',
+      '核对两份报价，发现对方报价不含培训，与客户约定先试用，再按相同服务范围比较价格。',
+      '整理试用清单，客户已邮件确认两家门店及验收日期，采购尚未签约。'
+    ].join('\n'),
+    weak: '我和客户沟通了价格问题，项目进展不错，客户也愿意试用。',
+    strong: '客户要求降价，我先核对了两份报价，发现对方的报价不含培训。所以我和客户约定，先在 2 家门店试用，再按相同的服务范围比价。我整理了试用清单，客户已邮件确认门店和验收日期。采购还没签约，不能算成交。'
+  },
+  {
+    track: 'general', role: '应届毕业生', label: '应届校招',
+    headline: '为 30 个席位核对 34 份社团报名表',
+    resume: [
+      '负责社团讲座签到准备，为 30 个席位核对 34 份社团报名表。',
+      '发现同名同学的学号不同，改按学号核对，标出 2 份重复提交，经本人确认后保留 32 人。',
+      '按报名时间整理正选 30 人和候补 2 人的名单，交给签到同学，未参与现场签到。'
+    ].join('\n'),
+    weak: '我们一起筹备社团讲座，我主要负责报名相关的事情。',
+    strong: '我负责把 34 份报名表整理成签到名单。因为同名同学的学号不同，我改按学号核对，标出 2 份重复提交，找本人确认后剩 32 人。我按报名时间排了 30 人正选、2 人候补，交给签到同学。现场签到没经我手，不能说实际来了多少人。'
+  }
+];
+;
+// Public cards are rendered only from the built-in fictional scenarios.
+// No pathname, profile, note, answer, user-selected role or score enters the canvas.
+(function (g) {
+  'use strict';
+  const prompts = {
+    operations:'复购率涨了 3 个百分点，怎么证明是你的功劳？',
+    tech:'20 次并发只下一单，先查再写为什么还会重复？',
+    product:'改期失败时，用户最想确认的到底是什么？',
+    sales:'客户一开口就要降价，你先核对什么？',
+    general:'34 份报名表，为什么不能直接按姓名去重？'
+  };
+  const example = key => g.studioScenarios.find(s=>s.track===key) || g.studioScenarios[0];
+  const prompt = key => prompts[example(key).track];
+
+  // Public links are constructed from the known Pages route, never from the
+  // address bar's unfiltered path, query string, hash or a local file path.
+  function links({protocol,hostname,pathname},track){
+    if(protocol!=='https:' || !/^[a-z0-9][a-z0-9-]*\.github\.io$/i.test(hostname)
+       || !/^\/interview-studio\/(?:index\.html)?$/.test(pathname)) return null;
+    return {
+      github:'https://github.com/'+hostname.split('.')[0]+'/interview-studio',
+      challenge:'https://'+hostname+'/interview-studio/#demo='+example(track).track
+    };
+  }
+  async function card(key) {
+    const s=example(key);
+    const canvas=document.createElement('canvas');
+    canvas.width=1080;canvas.height=1350;
+    const ctx=canvas.getContext('2d');
+    if(!ctx)throw Error('当前浏览器不支持图片导出，请下载空白版。');
+    const teal='#006652', ink='#133934', green='#d9f3de', cream='#faf9f2', sun='#ffcc80';
+    const font=(size,weight=500)=>{ctx.font=weight+' '+size+'px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';};
+    function rect(x,y,w,h,r,fill){
+      ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+    }
+    function line(x,y,w,fill){rect(x,y,w,2,1,fill);}
+    function text(str,x,y,size,weight=500,color=ink){
+      font(size,weight);ctx.fillStyle=color;ctx.fillText(str,x,y);
+    }
+    function paragraph(str,x,y,width,height,size,weight,color){
+      for(let px=size;px>=22;px--){
+        const rows=[];let row='';font(px,weight);
+        for(const word of str.match(/[0-9A-Za-z.%]+|\S\s*|\s/gu)||[]){
+          if(row&&ctx.measureText(row+word).width>width-15&&!/^[，。！？；、）》]/u.test(word)){rows.push(row);row='';}
+          row+=word;
+        }
+        if(row)rows.push(row);
+        const lh=Math.round(px*1.5);
+        if(lh*rows.length<=height){
+          rows.forEach((v,i)=>text(v,x,y+i*lh,px,weight,color));return;
+        }
+      }
+      throw Error('示例过长，无法排版。');
+    }
+    rect(0,0,1080,1350,0,cream);
+    rect(0,0,1080,503,0,ink);
+    rect(66,62,18,40,9,sun);
+    text('讲清楚   /   面试练习室',102,97,34,700,'#fff');
+    text('90 秒挑战    '+String(g.studioScenarios.indexOf(s)+1).padStart(2,'0')+' / 05',706,95,30,600,green);
+    line(64,141,952,'#47625e');
+    text(s.label+'   ·   面试官追问',66,211,34,700,sun);
+    const [intro,question]=prompt(s.track).split('，');
+    let titleSize=65;
+    font(titleSize,800);
+    while(Math.max(ctx.measureText(intro+'，').width,ctx.measureText(question).width)>955 && titleSize>38)font(--titleSize,800);
+    text(intro+'，',60,309,titleSize,800,'#fff');
+    text(question,60,401,titleSize,800,'#fff');
+    rect(60,456,960,216,28,'#ffebcc');
+    text('容易被追问的回答',100,522,32,700,'#84401c');
+    paragraph(s.weak,100,587,878,112,36,600,ink);
+    rect(60,700,960,473,28,green);
+    text('换一种讲法',100,776,36,800,teal);
+    paragraph(s.strong,100,853,878,350,38,500,ink);
+    text('换成你的经历，你会怎么回答？',66,1257,36,700,ink);
+    text('虚构案例，仅供练习',744,1255,28,500,teal);
+    line(66,1296,948,'#cfddd2');
+    return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('生成图片失败。')),'image/png'));
+  }
+  g.studioChallenge={example,prompt,card,links};
+})(globalThis);
+;
+const shell=["\u003c!DOCTYPE html>\n\u003chtml lang=\"zh-CN\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003cmeta name=\"referrer\" content=\"no-referrer\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'\">\n\u003ctitle>讲清楚 · 简历面试练习室\u003c/title>\n\u003cmeta name=\"description\" content=\"用一段经历练习面试。五个岗位案例、回答自查、五轮追问与 11 册教材，在浏览器本地运行。\">\n\u003cmeta name=\"theme-color\" content=\"#103f39\">\n\u003clink rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='11' fill='%23006552'/%3E%3Cpath d='M8 9h20v13H17l-5 5v-5H8z' stroke='white' stroke-width='2' fill='none'/%3E%3Cpath d='M13 14h10m-10 4h6' stroke='%23ffcc81' stroke-width='2'/%3E%3C/svg%3E\">\n\u003cstyle id=\"skin\">","\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cheader>\u003cdiv id=\"top\" class=\"wrap\">\u003c/div>\u003c/header>\n\u003cmain id=\"root\" class=\"wrap\">\u003c/main>\n\u003csection id=\"paper\">\u003c/section>\n\u003cdiv id=\"toast\" role=\"status\" hidden>\u003c/div>\n\u003cdialog id=\"share\" aria-labelledby=\"share-title\">\u003c/dialog>\n\u003cfooter>\u003cdiv class=\"wrap between\">\u003cspan>讲清楚　/　面试练习室\u003c/span>\u003cspan>本地处理　·　按需导出　·　简历不上传\u003c/span>\u003c/div>\u003c/footer>\n\u003cnoscript>此工具需要在浏览器中启用 JavaScript。\u003c/noscript>\n\u003cscript id=\"seed\" type=\"application/json\">","\u003c/script>\n\u003cscript id=\"engine\">\n","\n\u003c/script>\n\u003c/body>\n\u003c/html>\n"];
+const projectFiles={"test.cjs":"'use strict';\nconst assert = require('node:assert/strict');\nconst fs = require('node:fs');\nconst html = fs.readFileSync(__dirname + '/index.html','utf8');\nassert.ok(html.includes('id=\"seed\" type=\"application/json\">null\u003c/script>'),'只允许分发空白版本');\nconst core = html.split('\u003cscript id=\"engine\">')[1].split('const shell=')[0];\nnew Function(core)();\nconst {sample,parseResume,labels,validateCourse}=studioProfile;\nassert.equal(parseResume(sample).track,'operations');\nassert.throws(()=>parseResume(''));\nassert.throws(()=>parseResume('邮箱：nobody@example.invalid'));\nassert.ok(!JSON.stringify(parseResume('负责处理会员服务，联系方式为 nobody@example.invalid')).includes('example.invalid'));\nconst data=validateCourse(buildCourse(parseResume(sample)));\nassert.ok(data.books[6].lessons[0].parts.some(p=>p.text.includes('5 个百分点')));\nassert.ok(studioFiles.markdown(data.books).includes('06.01'));\nassert.ok(studioFiles.makeDocx(data.books).size>20000);\nfor(const t of Object.keys(labels))for(const n of [1,4,24]){\n const profile=parseResume(Array.from({length:n},(_,i)=>'项目 '+i+'，参与跨部门沟通，记录完成率从 40% 到 50% 的变化。').join('\\n'),'',t);\n const {books,questions}=validateCourse(buildCourse(profile));\n assert.equal(profile.items.length,n);\n assert.equal(books.length,11);\n assert.equal(books[6].lessons.length,n);\n assert.equal(books[7].lessons.length,questions.length);\n assert.ok(profile.items.every(it=>questions.some(q=>q.itemId===it.id)));\n assert.equal(new Set(questions.filter(q=>q.prompt.startsWith('换题推演')).map(q=>q.dimension)).size,5);\n assert.ok(questions.every(q=>new Set(q.followups).size===5));\n}\nconsole.log('通过：5 个岗位方向 × 3 种简历长度，题课对应、两场模拟与文件生成。');\n",".gitignore":"# Personal interview exports and local files\n*.pdf\n*.zip\n*.docx\n*.doc\n*.txt\n*.json\n*.md\n!README.md\n!CONTRIBUTING.md\n!docs/English.md\n!.github/ISSUE_TEMPLATE/bug.md\n!.github/ISSUE_TEMPLATE/example.md\n*.html\n!index.html\n.env*\nnode_modules/\n.private/\n.DS_Store\n","README.md":"# 讲清楚 · 面试练习室\n\n把一段简历变成一场能反复练的面试。**写下回答，看看面试官可能接着问什么，再试着把证据讲清楚。**\n\n\n无需登录、安装或 API Key。一个 HTML 文件就能离线运行，简历在浏览器中处理。界面与教材为中文。\n\n## 第一次使用\n\n1. **先试一下。** 用新版 Chrome 或 Edge 打开网页或下载好的 HTML，点「一键试练」。看过第一稿，点「对比回答前后」。也可以自己改两句，再点「检查回答」。\n2. **换成自己的经历。** 粘贴一段简历，或导入 Word（.docx）、TXT、Markdown，点「生成我的练习室」。PDF 请先复制正文，扫描件需先识别文字。目标岗位选填。\n3. **练习并带走教材。** 选「开始今天的练习」。卡住时点「去补课」，读完回原题。选「导出 → 下载个人资料包 ZIP」一次保存个人网页、教材与进度。\n\n想接着练？关闭前点 **保存个人版**，下次打开新下载的 HTML。原文件不会自动更新。在 GitHub 上也能点 **Code → Download ZIP**，解压后双击 `index.html`。\n\n## 一句话怎么练\n\n> **简历**　会员 7 日复购率从 12% 升到 15%。\n>\n> **第一稿**　我们做了会员回访，效果挺好的。\n>\n> **追问**　你说到团队的工作，其中哪一步是你亲手完成的？\n>\n> **补上证据后**　我按会员编号给两期名单去重，每期 100 人，没接通的也算。核对回访后 7 天的订单，复购人数从 12 人变成 15 人。复购率提高了 3 个百分点。没有对照组，不能把增长都归给回访。\n\n上面是虚构示例。试着用真实细节解释自己做了什么、为什么这样选、结果有什么证据、哪些事还无法确认。可以展开「查看匹配依据」核对原句。**本地检查使用规则，可能误判或漏判，不能验证事实或预测录用。**\n\n## 一套练习里有什么\n\n- **逐句练。** 每批最多选 24 条经历，可调整方向和关键词。先跟读、看提示复述、再脱稿，接五轮追问。可选 30 秒、90 秒或 3 分钟。\n- **两周计划。** 个人贡献、过程还原、异常处理、结果证据和方法取舍。首测 30 分钟，换题复测 45 分钟。每场 5 题，对照证据自评，按薄弱项补练。\n- **11 册教材。** 只有自己确认的回答才会进入第 07 册。资料包提供带书签 PDF、Word 和 Markdown 分册。直出 PDF 为图片排版，需搜索正文时可用「打印或保存文字版 PDF」或 Word。\n- **可选模型。** 全流程都能离线完成。想让模型排追问顺序时，可自行检查并复制五个问题，只接受 1 至 5 各出现一次的排序。格式错误会保留原顺序。\n\n| 分册 | 内容 |\n| --- | --- |\n| 00、01 | 学习计划、经历全景和个人贡献 |\n| 02 至 05 | 岗位原理、异常处理、方案取舍、指标与方法 |\n| 06、07 | 简历逐句拆解、追问、参考思路与本人确认的回答 |\n| 08 | 实战任务、案例和解答 |\n| 09、10 | 两场模拟、评分依据和考前速查 |\n\n## 发给朋友，发哪一份？\n\n| 选项 | 包含的内容 | 适合转发 |\n| --- | --- | --- |\n| 分享这道题 → 保存示例题卡 | 固定虚构案例和改写，不含账号或网址 | 是 |\n| 下载离线版 / 分享空白版 | 无个人进度的工具和虚构案例 | 是 |\n| 在线试练链接 | 公开站点地址和岗位代号，会显示托管账号 | 是 |\n| 保存个人版 / 个人资料包 | 经历、笔记、回答、教材与进度，未加密 | **仅自用** |\n\n网页不录音、不上传简历，也不把进度写入浏览器持久存储。访问在线版时托管方会收到普通网页请求。想完全离线使用，请先下载空白版再断网打开。\n\n自动遮挡可能遗漏姓名、地址和机构简称。**请先移除客户资料与商业秘密，自己写的笔记和回答会原样保存。** 共用设备请用虚构示例。「换简历 → 清空，换一份简历」只会清空当前页面，下载过的文件要自行保管。不要把私人 HTML、教材、真实简历或带有个人信息的截图发到公开仓库。\n\n## 给开发者\n\n完整仓库用 Node.js 20 或更新版本。不需要安装运行依赖。\n\n```sh\nnode build.cjs\nnode test.cjs\nnode --test\n```\n\n`src/` 维护源码，`index.html` 是构建产物。提交修改前请重新构建。页面里的「源码与说明」导出自包含的小包，源码嵌在 HTML 内，可单独运行 `node test.cjs` 验证。请仅使用虚构数据测试。\n"};
 (function studio(){
 "use strict";
 const $=id=>document.getElementById(id);
-const {parseResume,sample,labels,validateCourse}=globalThis.studioProfile;
+const {parseResume,labels,validateCourse}=globalThis.studioProfile;
 const files=globalThis.studioFiles;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brand='<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#076553"/><path d="M9 10h18v12H17l-5 5v-5H9z" stroke="white" stroke-width="2" fill="none" stroke-linejoin="round"/><path stroke="#ffcb76" stroke-width="2" d="M13 15h10m-10 3h6"/></svg><b>讲清楚</b><small>面试练习室</small></div>';
-const art="<svg class=\"art\" viewBox=\"0 0 398 195\" fill=\"none\" aria-hidden=\"true\">\n<path stroke=\"#C1CBC0\" stroke-width=\"1.2\" d=\"M4 167h376\"/>\n<ellipse cx=\"190\" cy=\"165\" rx=\"137\" ry=\"9\" fill=\"#E4E7DE\"/>\n<g transform=\"rotate(-9 100 101)\"><rect x=\"37\" y=\"30\" width=\"151\" height=\"119\" rx=\"9\" fill=\"#91C3A6\" stroke=\"#163C34\" stroke-width=\"2\"/><rect x=\"45\" y=\"23\" width=\"151\" height=\"119\" rx=\"9\" fill=\"#fff\" stroke=\"#163C34\" stroke-width=\"2\"/>\n<path d=\"M63 44h46M63 100h102M63 114h64\" stroke=\"#163C34\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path d=\"M64 72h10l5-8 7 18 8-27 7 34 8-19 6 4h8\" stroke=\"#077361\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>\n<path d=\"M179 19h126a22 22 0 0122 22v37a22 22 0 01-22 22h-15l-2 22-31-22h-78a22 22 0 01-22-22V41a22 22 0 0122-22Z\" fill=\"#126853\" stroke=\"#163C34\" stroke-width=\"2\"/>\n<path d=\"M218 46v10m27-10v10m-28 14q14 13 29 0\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<path d=\"M317 11l6-9m10 17 11-4\" stroke=\"#D9863C\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n<path d=\"M117 115l12-9c45-3 70 5 88 18q32-17 79-13l11 46-81 6q-9 6-21 0l-86-5Z\" fill=\"#F8B65B\" stroke=\"#163C34\" stroke-width=\"2\"/>\n<path d=\"M130 106q49-2 87 18 37-19 78-13l4 38q-46-4-81 11-31-13-90-10z\" fill=\"#FFFCF0\" stroke=\"#163C34\" stroke-width=\"2\"/>\n<path d=\"M217 124v35m-73-38q29-1 54 12m-54 0q34 1 54 10m37-12q22-10 46-9m-46 20q18-9 46-9\" stroke=\"#7A9D8C\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<g transform=\"rotate(28 349 123)\"><path d=\"M342 72h13v76l-6 17-7-17z\" fill=\"#F7BA6B\" stroke=\"#163C34\" stroke-width=\"2\"/><path d=\"M342 82h13m-13 66h13\" stroke=\"#163C34\" stroke-width=\"2\"/></g></svg>";
 const nav=['今天练什么','口述训练','模拟面试','全套教材','复盘记录','导出'];
 const dims=['个人贡献','过程还原','异常处理','结果证据','方法取舍'];
 const rubric=['举出自己的决定，分清本人和团队的职责。','按顺序讲清输入、动作、输出和检查点。','给出一个会失败的场景，说明发现和补救办法。','说清统计对象、分母、比较基准和证据边界。','能比较替代方案、限制和验证办法。'];
@@ -1561,12 +2049,18 @@ const totalSeconds=()=>progress.mode==='mock'?(progress.round?2700:1800):progres
 const makeState=()=>({i:0,step:0,round:0,mi:0,day:0,limit:90,mode:'drill',notes:{},ratings:{},tests:[],days:[],edits:{},attempt:1});
 function prepare(data,state){
  const c=validateCourse(buildCourse(data));
+ baseline.clear();reports.clear();
  profile=data;books=c.books;qs=c.questions;lessons=books.flatMap(b=>b.lessons);
  progress=state||makeState();
  progress.final=progress.final||{};
  for(let j=0;j<qs.length;j++)refreshBook(j);
  bookId=lessons[0].id;
  remaining=totalSeconds();deadline=0;prev=0;
+ if(data.demo){
+   const first=globalThis.studioFeedback.review(currentDemo().weak,qs[0].dimension);
+   baseline.set('d0-0',first.checks.map(c=>c.hit));
+   if(progress.notes['d0-0'])inspectAnswer('d0-0',progress.notes['d0-0'],qs[0].dimension);
+ }
  if(!state){draft='';role='';track='';focus='';}
 }
 function refreshBook(i){
@@ -1579,16 +2073,17 @@ function refreshBook(i){
 }
 function paint(scroll=true){
  const going=view>=0;
- $('top').innerHTML=brand+(going?'<div class="bar">'+btn('分享空白版','blank','link')+btn('保存个人版','save','btn')+btn('换简历','change','link')+'</div>':'<span class="pill"><i class="dot"></i> 本机处理 · 无需登录</span>');
+ $('top').innerHTML=brand+(going?'<div class="bar">'+btn('分享空白版','blank','link')+btn('保存个人版','save','btn')+btn('换简历','change','link')+'</div>':'<div class="row">'+githubLink()+btn('下载离线版','blank','btn')+'<span class="pill"><i class="dot"></i> 本机处理</span></div>');
  $('root').innerHTML=(going?'<nav aria-label="主导航" class="tabs">'+nav.map((s,i)=>btn(s,'nav','tab'+(view===i?' active':''),i)).join('')+'</nav>':'')+(going?[today,practice,simulation,reader,historyView,exportsView][view]():landing());
  if(going&&profile.demo){
-   $('root').insertAdjacentHTML('afterbegin','<div class="between demo"><b>试练中 · 使用虚构简历</b>'+btn('换成我的简历 →','exitDemo','link')+'</div>');
+   $('root').insertAdjacentHTML('afterbegin','<div class="between demo"><b>虚构试练 · '+esc(currentDemo().label)+'</b>'+btn('换成我的简历 →','exitDemo','link')+'</div>');
  }
  if(scroll)window.scrollTo(0,0);
  const active=document.querySelector('.tab.active');if(active?.parentElement)active.parentElement.scrollLeft=Math.max(0,active.offsetLeft-active.parentElement.offsetLeft-36);
 }
 function clearSession(){
  pause();remaining=90;profile=books=qs=lessons=progress=null;
+ baseline.clear();reports.clear();$('share').close();$('share').textContent='';
  $('seed').textContent='null';$('paper').textContent='';$('toast').hidden=true;
  viewBeforeExport=0;view=-1;paint();
 }
@@ -1596,15 +2091,98 @@ function navigate(n){
  if(view!==n){pause();if(view> -1&&n===5)viewBeforeExport=view;view=n;}
  paint();
 }
+const scenarios=globalThis.studioScenarios, challenge=globalThis.studioChallenge;
+let topic=scenarios[0].track;
+const currentDemo=()=>profile?.demo?challenge.example(profile.track):null;
+const baseline=new Map(), reports=new Map();
+function launchDemo(id){
+ const s=challenge.example(id);
+ topic=s.track;
+ const saved={draft,role,track,focus};
+ prepare({...parseResume(s.resume,s.role,s.track),demo:true});
+ pendingDraft=saved;
+ progress.notes['d0-0']=s.weak;
+ inspectAnswer('d0-0',s.weak,qs[0].dimension);
+ drill(0);
+}
+function githubLink(){
+ const href=challenge.links(location,topic)?.github;
+ return href?'<a class="repo" href="'+esc(href)+'" target="_blank" rel="noreferrer noopener" aria-label="在 GitHub 查看源码与收藏项目">☆ GitHub ↗</a>':'';
+}
+function roles(){
+ return '<div class="roles" role="group" aria-label="切换虚构案例">'+scenarios.map(s=>'<button type="button" data-do="topic" data-val="'+s.track+'" aria-pressed="'+(s.track===topic)+'">'+esc(s.label)+'</button>').join('')+'</div>';
+}
+function examplePanel(){
+ const s=challenge.example(topic);
+ return roles()+'<article class="challenge"><div class="between"><div class="row"><span class="question-icon" aria-hidden="true">?</span><span class="eyebrow">面试官追问</span></div><small>虚构案例　'+unit(scenarios.indexOf(s)+1)+' / 05</small></div><p>'+esc(s.headline)+'</p><h2>'+esc(challenge.prompt(s.track))+'</h2><div class="between">'+btn('一键试练　→','demo','light',s.track)+btn('分享这道题 ↗','share','on-dark',s.track)+'</div></article>';
+}
 function landing(){
- return '<div class="intro"><div class="hero"><div class="label">INTERVIEW STUDIO　/　个人练习册</div><h1>简历写完了，<br><em>接下来练怎么讲。</em></h1><p>粘贴一段经历，生成面试练习和 11 册教材。<br>不会回答时，点「去补课」，读完回到原题。</p>'+art+'</div>'+
- '<div class="card form stack"><div class="between"><h2>放入一份简历</h2>'+btn('一键试练 ↗','demo','link')+'</div>'+
- '<div class="stack tight"><div class="between">'+btn('＋ 选择文件','file','btn')+'<small>Word (.docx) · TXT · MD</small></div>'+
- '<input type="file" id="local" accept=".docx,.md,.txt,.markdown" hidden><textarea autocomplete="off" spellcheck="false" id="resume" maxlength="60000" rows="6" aria-label="简历正文" placeholder="粘贴简历，或只放一段项目经历。&#10;&#10;PDF 请先复制正文，扫描件请先识别文字。">'+esc(draft)+'</textarea><small id="hint">每条经历写一行。建议先删掉姓名、客户信息和商业机密。</small></div>'+
+ return '<div class="intro"><div class="hero"><h1>简历上的这句话，<br><em>经得起追问吗？</em></h1><p>用一段经历生成面试题和 11 册教材。<br>答一遍，找出缺的证据，再讲一遍。</p><div id="examples">'+examplePanel()+'</div></div>'+
+ '<div class="card form stack"><div class="between"><h2>用我的简历练</h2>'+btn('＋ 导入文件','file','btn')+'</div>'+
+ '<div class="stack tight"><input type="file" id="local" accept=".docx,.md,.txt,.markdown" hidden><textarea autocomplete="off" spellcheck="false" id="resume" maxlength="60000" rows="5" aria-label="简历正文" placeholder="在这里粘贴简历，写一段经历也可以。&#10;&#10;例如，我参与了门店会员回访，7 日复购率从 12% 升至 15%。">'+esc(draft)+'</textarea><small id="hint" role="status">支持 Word (.docx)、TXT、Markdown。PDF 请复制文字。</small></div>'+
  '<label>目标岗位 <small>（选填）</small><input id="role" maxlength="50" value="'+esc(role)+'" placeholder="例如，产品经理"></label>'+
  '<details><summary>调整课程方向与重点</summary><div class="stack tight"><select id="track" aria-label="课程方向"><option value="">自动判断方向</option>'+Object.entries(labels).map(([k,v])=>'<option value="'+k+'" '+(k===track?'selected':'')+'>'+v+'</option>').join('')+'</select><input id="focus" maxlength="120" value="'+esc(focus)+'" placeholder="优先练哪些词，空格分隔" aria-label="优先关键词"></div></details>'+
- btn('生成我的练习室　→','create','primary wide')+'<small>已开启本地脱敏。公司简称和人名可能遗漏，导出前请核对。</small><div class="between">'+btn('分享空白版','blank','link')+btn('源码与说明','project','link')+'</div></div></div>';
+ btn('生成我的练习室　→','create','primary wide')+'<small>本机脱敏可能遗漏人名和公司简称，请先删除敏感内容。</small></div></div>'+
+ '<div class="between footlinks"><span>无需安装 · 无需 API Key · 可离线使用</span><div class="row">'+btn('分享空白版','blank','link')+btn('源码与说明','project','link')+'</div></div>';
 }
+function openShare(id){
+ const s=challenge.example(id);
+ const link=challenge.links(location,s.track)?.challenge;
+ const el=$('share');
+ el.innerHTML='<div class="stack"><div class="between"><h2 id="share-title">分享一道面试题</h2>'+btn('关闭 ×','closeShare','link')+'</div><div class="box stack tight"><span class="label">'+esc(s.label)+' · 虚构案例</span><h3>'+esc(challenge.prompt(s.track))+'</h3><p>'+esc(s.strong)+'</p></div><small>图片只含固定示例和讲解，不含你的简历、回答、进度和网址。</small>'+btn('保存示例题卡 PNG','card','primary',s.track)+
+ (link?'<small>链接会显示托管网站的 GitHub 账号，只打开上面的虚构题。</small><input readonly aria-label="公开试练链接" id="demoLink" value="'+esc(link)+'">'+btn('复制试练链接','copyDemo','btn'):'')+
+ '<div role="status" id="shareStatus"></div></div>';
+ el.showModal();
+}
+async function copyDemo(){
+ const box=$('demoLink');
+ try{await navigator.clipboard.writeText(box.value);$('shareStatus').textContent='已复制，链接仅包含虚构案例编号。';}
+ catch{box.focus();box.select();$('shareStatus').textContent='请手动复制选中的链接。';}
+}
+function inspectAnswer(key,text,dimension){
+ const r=globalThis.studioFeedback.review(text,dimension);
+ if(!baseline.has(key))baseline.set(key,r.checks.map(c=>c.hit));
+ reports.set(key,r);
+}
+function reportHTML(report,base){
+ if(!report)return '';
+ const diff=report.checks.filter((c,i)=>c.hit&&base&&!base[i]).map(c=>c.label);
+ return '<div class="feedback stack tight">'+(diff.length?'<strong class="gain">比第一稿多找到的线索 · '+esc(diff.join('、'))+'</strong>':'')+
+ '<div class="checks">'+report.checks.map(c=>'<span class="'+(c.hit?'hit':'miss')+'">'+(c.hit?'✓ ':'○ ')+esc(c.label)+'</span>').join('')+'</div>'+
+ '<div class="ask"><span>接下来，面试官可能会问</span><h3>'+esc(report.next)+'</h3><p>'+esc(report.tip)+'</p></div>'+
+ '<details><summary>查看匹配依据</summary><small>本地规则只找表达线索，可能漏判或误判。请自己核实事实。</small>'+report.checks.map(c=>'<p><b>'+esc(c.label)+'</b>　'+(c.hit?esc(c.quote):'还没找到明确线索')+'</p>').join('')+'</details></div>';
+}
+function respond(key,dimension,example){
+ const report=reports.get(key);
+ return '<div class="stack tight"><div class="between"><label for="response">'+(example?'试着改好这句回答':'我的回答')+'</label><small>可口述，也可写要点</small></div>'+
+ '<textarea autocomplete="off" spellcheck="false" id="response" rows="'+(example?3:4)+'" data-key="'+esc(key)+'" data-dimension="'+esc(dimension)+'" maxlength="5000" placeholder="当时怎么做？为什么这样选？你如何确认结果？">'+esc(progress.notes[key]||'')+'</textarea>'+
+ '<div class="between">'+btn('检查回答','review','btn')+'<small>本地自查 · 不录音</small></div><div id="diagnosis" role="status">'+reportHTML(report,baseline.get(key))+'</div></div>';
+}
+function reviewInput(){
+ const box=$('response'),key=box.dataset.key;
+ if(!box.value.trim()){box.focus();toast('先写下一两句回答，再看看面试官可能追问什么。');return;}
+ inspectAnswer(key,box.value,box.dataset.dimension);
+ $('diagnosis').innerHTML=reportHTML(reports.get(key),baseline.get(key));
+ $('diagnosis').scrollIntoView({block:'nearest'});
+}
+function demoGuide(s){
+ return '<section class="card stack sample-guide"><div class="between"><span class="label">同一道题　/　两种讲法</span><small>虚构示例</small></div><div class="weak"><b>第一稿</b><p>'+esc(s.weak)+'</p></div><div class="rewrite"><b>补上细节后</b><p>'+esc(s.strong)+'</p></div>'+btn(progress.notes['d0-0']===s.strong?'回看第一稿':progress.notes['d0-0']===s.weak?'对比回答前后':'查看示例的改写依据','compareDemo','primary')+btn('分享这道题 ↗','share','link',s.track)+btn('下一题 →','drill','link',1)+'<div id="demoComparison"></div><details><summary>核对示例简历</summary><p>'+esc(s.resume)+'</p></details></section>';
+}
+function compareDemo(){
+ const s=currentDemo();
+ if(!s)return;
+ const box=$('response');
+ if(box.value.trim() && box.value!==s.weak && box.value!==s.strong){
+   const out=$('demoComparison');
+   out.innerHTML=reportHTML(globalThis.studioFeedback.review(s.strong,qs[0].dimension),globalThis.studioFeedback.review(s.weak,qs[0].dimension).checks.map(c=>c.hit));
+   out.scrollIntoView({block:'nearest'});return;
+ }
+ box.value=box.value===s.strong?s.weak:s.strong;
+ progress.notes[box.dataset.key]=box.value;
+ document.querySelector('[data-do="compareDemo"]').textContent=box.value===s.strong?'回看第一稿':'对比回答前后';
+ reviewInput();
+}
+
 function snapshot(){
  if(view===-1){draft=$('resume').value;role=$('role').value;track=$('track').value;focus=$('focus').value;}
  const n=$('response');if(n&&progress)progress.notes[n.dataset.key]=n.value;
@@ -1657,9 +2235,6 @@ setInterval(()=>{
  if(Date.now()>=deadline){pause();toast('计时结束。可以继续作答，或进入复盘。');paint(false);}
  else if($('clock'))$('clock').textContent=clockText();
 },400);
-function respond(key){
- return '<div class="stack tight"><label for="response">我的回答 <small>可直接开口，也可以记下要点</small></label><textarea autocomplete="off" spellcheck="false" id="response" rows="4" data-key="'+esc(key)+'" maxlength="5000" placeholder="写下你的做法、理由和能证明它的证据…">'+esc(progress.notes[key]||'')+'</textarea></div>';
-}
 function reference(q){
  return '<details class="box"><summary>答完再看参考</summary><p>'+esc(q.answer)+'</p></details>';
 }
@@ -1672,18 +2247,19 @@ function choices(i){
 function practice(){
  const i=qIndex(),q=qs[i],s=progress.step;
  const text=profile.items.find(x=>x.id===q.itemId)?.text, key='d'+i+'-'+s;
- const body=s===0?'<div class="note"><h4>跟着读一遍，再用真实细节替换提纲</h4><p>'+esc(q.answer)+'</p></div>':s===1?'<div class="note">'+esc(q.hint)+'</div>':'';
+ const demo=i===0&&s===0?currentDemo():null;
+ const body=demo?'':s===0?'<details class="note"><summary>看示范，跟读一遍</summary><p>'+esc(q.answer)+'</p></details>':s===1?'<div class="note">'+esc(q.hint)+'</div>':'';
  const order=progress.edits[i]?.order||[0,1,2,3,4];
  const question=s>2?q.followups[order[s-3]]:q.prompt;
- return '<div class="stack"><div class="bar">'+choices(i)+btn('上一题','drill','btn',(i+qs.length-1)%qs.length)+btn('下一题','drill','btn',(i+1)%qs.length)+'</div><div class="grid"><div class="card stack">'+
- '<div class="between"><span class="label">'+esc(q.id+'　/　'+q.dimension)+'</span><span class="pill">'+verbs[s]+' · '+(s+1)+'/8</span></div>'+
+ return '<div class="stack drill'+(demo?' first-demo':'')+'"><div class="bar switch">'+choices(i)+btn('上一题','drill','btn',(i+qs.length-1)%qs.length)+btn('下一题','drill','btn',(i+1)%qs.length)+'</div><div class="grid"><div class="card stack">'+
+ '<div class="between"><span class="label">'+esc(demo?'面试挑战　/　'+demo.label:q.id+'　/　'+q.dimension)+'</span><span class="pill">'+(demo?'试练':verbs[s])+' · '+(s+1)+'/8</span></div>'+
  (s>2?'<small>主问　'+esc(q.prompt)+'</small>':'')+'<h2>'+esc(question)+'</h2>'+
- (text&&!q.prompt.includes(text.replace(/[。！？]$/,''))&&!q.prompt.startsWith('岗位练习')&&!q.prompt.startsWith('换题推演')?'<blockquote>'+esc(text)+'</blockquote>':'')+body+
- '<div class="between">'+clockUI()+'<div class="row">'+[30,90,180].map(v=>btn(v<100?v+' 秒':'3 分钟','time',v===progress.limit?'link':'small',v)).join('')+'</div></div>'+respond(key)+
+ (demo?'<blockquote>'+esc(demo.headline)+'</blockquote>':'')+(!demo&&text&&!q.prompt.includes(text.replace(/[。！？]$/,''))&&!q.prompt.startsWith('岗位练习')&&!q.prompt.startsWith('换题推演')?'<blockquote>'+esc(text)+'</blockquote>':'')+body+
+ (demo?'<div class="between timer-demo">'+clockUI()+btn('看改写 ↓','jumpSample','link')+'</div>':'<div class="between timing">'+clockUI()+'<div class="row">'+[30,90,180].map(v=>btn(v<100?v+' 秒':'3 分钟','time',v===progress.limit?'link':'small',v)).join('')+'</div></div>')+respond(key,q.dimension,demo)+
  (s<=2?'<div class="row">'+btn('确认回答，收入第 07 册','confirmAnswer','link')+(progress.final[i]?btn('移出教材','unconfirm','link'):'')+'</div>'+(progress.final[i]?'<details><summary>我确认过的回答</summary><p>'+esc(progress.final[i])+'</p></details>':''):'')+
  '<div class="between">'+btn('去补课 · '+q.lessonId,'lesson','link',q.lessonId)+(s?btn('上一步','step','btn',s-1):'')+
  (s===7?btn('复盘这道题 ↓','rating','primary'):btn(verbs[s+1]+' →','step','primary',s+1))+'</div>'+(s?reference(q):'')+'</div>'+
- '<div class="stack"><div class="card stack tight"><h3>练习步骤</h3>'+verbs.map((v,j)=>btn(unit(j+1)+'　'+v+(s===j?'　●':''),'step','list '+(s===j?'on':''),j)).join('')+'</div>'+
+ '<div class="stack guide">'+(demo?demoGuide(demo):'')+'<div class="card stack tight"><h3>练习步骤</h3>'+verbs.map((v,j)=>btn(unit(j+1)+'　'+v+(s===j?'　●':''),'step','list '+(s===j?'on':''),j)).join('')+'</div>'+
  '<div class="card stack tight" id="rating"><h3>我能讲到哪一步？</h3><p class="small">'+esc(rubric[dims.indexOf(q.dimension)])+'</p>'+['0 · 暂时卡住','1 · 能说出做法','2 · 有证据，能接追问'].map((v,j)=>btn(v,'rate',progress.ratings[i]===j?'primary':'btn',j)).join('')+btn('查看复盘记录','nav','link',4)+'</div></div></div>'+
  coach(q,i)+'</div>';
 }
@@ -1696,9 +2272,9 @@ function simulation(){
  if(!a)return '<div class="card stack"><span class="label">模拟考场　/　两次练习</span><h2>五个问题，检验一次完整表达。</h2><p>依次回答五题，再对照参考自评。分数只用来安排补练。切到其他页面时暂停计时。</p><div class="row">'+btn('首测 · 30 分钟','exam','primary',0)+btn('换题复测 · 45 分钟','exam','btn',1)+'</div>'+btn('先了解评分标准 →','lesson','link','09.03')+'</div>';
  const mi=a.index, i=a.order[mi],q=qs[i];
  if(mi===5){
-  return '<div class="stack"><div class="between"><h2>逐项对照，自评后查看建议</h2>'+btn('返回作答','examStep','btn',4)+'</div><p>0 分没有依据或说错，1 分能讲做法，2 分能用例子验证并回应追问。</p>'+a.order.map((j,k)=>'<section class="card stack tight"><span class="label">'+unit(k+1)+'　'+dims[k]+'</span><h3>'+esc(qs[j].prompt)+'</h3><p class="box">'+esc(progress.notes[a.key+'-'+k]||'未记录文字，请回想刚才的口述。')+'</p>'+reference(qs[j])+'<p>'+rubric[k]+'</p><div class="row">'+[0,1,2].map(v=>btn(v+' 分','score',a.scores[k]===v?'primary':'btn',k+'-'+v)).join('')+btn('去补课','lesson','link',qs[j].lessonId)+'</div></section>').join('')+btn('保存这次面试，查看建议','finish','primary wide')+'</div>';
+  return '<div class="stack"><div class="between"><h2>逐项对照，自评后查看建议</h2>'+btn('返回作答','examStep','btn',4)+'</div><p>0 分没有依据或说错，1 分能讲做法，2 分能用例子验证并回应追问。</p>'+a.order.map((j,k)=>'<section class="card stack tight"><span class="label">'+unit(k+1)+'　'+dims[k]+'</span><h3>'+esc(qs[j].prompt)+'</h3><p class="box">'+esc(progress.notes[a.key+'-'+k]||'未记录文字，请回想刚才的口述。')+'</p>'+(progress.notes[a.key+'-'+k]?.trim()?'<details><summary>看看回答里有哪些证据</summary>'+reportHTML(globalThis.studioFeedback.review(progress.notes[a.key+'-'+k],qs[j].dimension))+'</details>':'')+reference(qs[j])+'<p>'+rubric[k]+'</p><div class="row">'+[0,1,2].map(v=>btn(v+' 分','score',a.scores[k]===v?'primary':'btn',k+'-'+v)).join('')+btn('去补课','lesson','link',qs[j].lessonId)+'</div></section>').join('')+btn('保存这次面试，查看建议','finish','primary wide')+'</div>';
  }
- return '<div class="card stack"><div class="between"><span class="label">'+(a.round?'换题复测':'模拟首测')+'　/　第 '+(mi+1)+' 题，共 5 题</span>'+clockUI()+'</div><div class="progress"><i style="width:'+(mi+1)*20+'%"></i></div><h2>'+esc(q.prompt)+'</h2><details><summary>继续加压追问</summary><p>'+esc(q.followups.slice(0,2).join('\n'))+'</p></details>'+respond(a.key+'-'+mi)+'<div class="between">'+(mi?btn('上一题','examStep','btn',mi-1):'<small>每题可自由分配时间</small>')+btn(mi===4?'开始自评':'下一题 →','examStep','primary',mi+1)+'</div></div>';
+ return '<div class="card stack"><div class="between"><span class="label">'+(a.round?'换题复测':'模拟首测')+'　/　第 '+(mi+1)+' 题，共 5 题</span>'+clockUI()+'</div><div class="progress"><i style="width:'+(mi+1)*20+'%"></i></div><h2>'+esc(q.prompt)+'</h2><details><summary>继续加压追问</summary><p>'+esc(q.followups.slice(0,2).join('\n'))+'</p></details>'+respond(a.key+'-'+mi,q.dimension,false)+'<div class="between">'+(mi?btn('上一题','examStep','btn',mi-1):'<small>每题可自由分配时间</small>')+btn(mi===4?'开始自评':'下一题 →','examStep','primary',mi+1)+'</div></div>';
 }
 function beginExam(round){
  if(activeTest()){modeTo('mock');navigate(2);toast('先完成这场面试，再开始下一场。');return;}
@@ -1807,11 +2383,25 @@ function handleDay(){
 async function actions(a,v){
  snapshot();const n=Number(v);
  switch(a){
- case 'demo':{
-   const userDraft={draft,role,track,focus};
-   prepare({...parseResume(sample),demo:true});
-   pendingDraft=userDraft;drill(0);break;
+ case 'topic':
+   topic=challenge.example(v).track;$('examples').innerHTML=examplePanel();
+   document.querySelector('[data-do="topic"][aria-pressed="true"]').focus({preventScroll:true});break;
+ case 'demo':launchDemo(v);break;
+ case 'share':openShare(v);break;
+ case 'closeShare':$('share').close();break;
+ case 'copyDemo':await copyDemo();break;
+ case 'card':{
+   const status=$('shareStatus');
+   try{
+     const s=challenge.example(v);
+     saveAs('讲清楚-'+s.label+'-虚构示例.png',await challenge.card(v),'image/png');
+     status.textContent='已生成题卡，可与空白版一起分享。';
+   }catch(err){status.textContent='无法生成题卡，请换新版浏览器或下载空白版。';}
+   break;
  }
+ case 'review':reviewInput();break;
+ case 'compareDemo':compareDemo();break;
+ case 'jumpSample':document.querySelector('.sample-guide').scrollIntoView({block:'start'});break;
  case 'exitDemo':{
    pause();draft=pendingDraft?.draft||'';role=pendingDraft?.role||'';track=pendingDraft?.track||'';focus=pendingDraft?.focus||'';
    pendingDraft=null;clearSession();break;
@@ -1898,7 +2488,13 @@ async function importFile(f){
  }catch(e){if(box===$('resume'))$('hint').textContent=e.message;failure(e);}
 }
 document.addEventListener('input',e=>{
- if(e.target.id==='response')progress.notes[e.target.dataset.key]=e.target.value;
+ if(e.target.id==='response'){
+  const key=e.target.dataset.key;
+  progress.notes[key]=e.target.value;
+  if(reports.delete(key))$('diagnosis').textContent='已修改，再检查一次可对照第一稿。';
+  const compare=document.querySelector('[data-do="compareDemo"]');
+  if(compare)compare.textContent='查看示例的改写依据';
+ }
 });
 document.addEventListener('change',e=>{
  const t=e.target;
@@ -1920,7 +2516,9 @@ if(initial){
  prepare(initial.profile,initial.progress);
  view=initial.view;prev=initial.prev;bookId=initial.bookId;remaining=initial.remaining;initial=null;$('seed').textContent='null';
 }
-paint();
+const requested=scenarios.find(s=>location.hash==='#demo='+s.track);
+if(view===-1&&requested)launchDemo(requested.track);
+else paint();
 })();
 </script>
 </body>

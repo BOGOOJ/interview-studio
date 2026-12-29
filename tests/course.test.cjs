@@ -68,6 +68,41 @@ test('零基准、降低、不带单位、区间和无数字的处理', () => {
     assert.ok(!check(line).some(p=>p.label==='按原句试算'));
   }
 });
+test('多项数字先讲指标变化，不误把观察天数当作结果，也不推断基准', () => {
+  const {questions,books} = generate(parseResume('参与 7 天会员回访，复购率从 12% 升至 15%。'));
+  const q = questions.find(q=>q.dimension==='结果证据');
+  assert.match(q.prompt,/12% → 15%/);
+  assert.match(q.answer,/3 个百分点/);
+  assert.match(q.answer,/幅度25%/);
+  assert.match(q.followups[0],/分母/);
+  assert.match(questions[0].prompt,/参与了哪一步/);
+  assert.match(books[4].lessons[0].parts.find(p=>p.label==='盘点').text,/12% → 15%/);
+  for(const s of ['负责跟踪每周转化率，保持在 12% 至 15%。','参与回访，复购率提升 12%。','记录目标销售额从 25 万元降到 20 元。']){
+    const {books} = generate(parseResume(s));
+    assert.ok(!books[6].lessons[0].parts.some(p=>p.label==='按原句试算'));
+  }
+});
+test('性能问答统一单位，追问尾延迟、可比条件和超时请求', () => {
+  for(const line of ['优化接口，P95 延迟从 0.5 秒降至 200 毫秒。', 'Reduced P95 latency from 0.5s to 200ms.']){
+    const {questions, books} = generate(parseResume(line,'后端工程师'));
+    const q = questions.find(q=>q.dimension==='结果证据');
+    assert.match(q.prompt,/P95.*超时/);
+    assert.match(q.answer,/减少 300 毫秒/);
+    assert.match(q.answer,/幅度60%/);
+    assert.match(q.followups[0],/慢请求/);
+    assert.match(JSON.stringify(books[6]),/缓存状态/);
+  }
+});
+test('无量化成果的作品、负责人和未参与的部分各有不同的追问', () => {
+  const ask = line=>generate(parseResume(line)).questions;
+  const student = ask('负责制作课堂作业，展示校园导览地图。');
+  assert.match(student[0].prompt,/作品/);
+  assert.match(student.find(q=>q.dimension==='结果证据').answer,/交付物|验收要求|作品/);
+  assert.match(ask('牵头部门协作，设计商户回访计划。')[0].prompt,/拍板/);
+  const limited = ask('负责核对报名名单，未参与现场签到。')[0];
+  assert.match(limited.prompt,/不在你的职责/);
+  assert.match(limited.answer,/否定措辞/);
+});
 test('五类岗位 × 1、4、24 条经历，题课编号、五轮追问和原句一一对应', () => {
   for(const [track] of scenarios)for(const n of [1,4,24]){
     const profile = parseResume(Array.from({length:n},(_,i)=>'任务 '+i+' 参与需求确认并记录改进建议。').join('\n'),'',track);

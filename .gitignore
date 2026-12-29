@@ -7,6 +7,10 @@
 *.json
 *.md
 !README.md
+!CONTRIBUTING.md
+!docs/English.md
+!.github/ISSUE_TEMPLATE/bug.md
+!.github/ISSUE_TEMPLATE/example.md
 *.html
 !index.html
 .env*
