@@ -1,0 +1,6 @@
+[
+  "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"referrer\" content=\"no-referrer\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'\">\n<title>讲清楚 · 面试练习室</title>\n<style id=\"skin\">",
+  "</style>\n</head>\n<body>\n<header><div id=\"top\" class=\"wrap\"></div></header>\n<main id=\"root\" class=\"wrap\"></main>\n<section id=\"paper\"></section>\n<div id=\"toast\" role=\"status\" hidden></div>\n<footer><div class=\"wrap between\"><span>讲清楚　/　面试练习室</span><span>本地处理　·　按需导出　·　无网络请求</span></div></footer>\n<noscript>此工具需要在浏览器中启用 JavaScript。</noscript>\n<script id=\"seed\" type=\"application/json\">",
+  "</script>\n<script id=\"engine\">\n",
+  "\n</script>\n</body>\n</html>\n"
+]

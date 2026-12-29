@@ -1,0 +1,15 @@
+# Personal interview exports and local files
+*.pdf
+*.zip
+*.docx
+*.doc
+*.txt
+*.json
+*.md
+!README.md
+*.html
+!index.html
+.env*
+node_modules/
+.private/
+.DS_Store
