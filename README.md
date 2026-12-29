@@ -3,6 +3,8 @@
 把一段简历变成一场能反复练的面试。**写下回答，看看面试官可能接着问什么，再试着把证据讲清楚。**
 
 <!-- online -->
+[![自动测试和线上文件校验](https://github.com/BOGOOJ/interview-studio/actions/workflows/verify.yml/badge.svg)](https://github.com/BOGOOJ/interview-studio/actions/workflows/verify.yml)
+
 **[打开练习室](https://bogooj.github.io/interview-studio/)**　·　[免填简历，先试一题](https://bogooj.github.io/interview-studio/#demo=operations)　·　[下载离线版 HTML](https://github.com/BOGOOJ/interview-studio/raw/refs/heads/main/index.html)　·　[English guide](docs/English.md)
 
 [![真实试练界面。面对从 12% 到 15% 的复购率，先讲清自己做的部分，再解释统计范围和证据边界。点击试练](docs/preview.png)](https://bogooj.github.io/interview-studio/#demo=operations)

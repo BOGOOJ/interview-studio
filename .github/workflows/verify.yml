@@ -1,0 +1,48 @@
+name: Verify interview studio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: interview-studio-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Rebuild the offline page and test all five practice tracks
+        run: |
+          node build.cjs
+          git diff --exit-code --quiet -- index.html
+          node test.cjs
+          node --test
+      - name: Verify the public page matches the tested HTML
+        if: github.event.repository.fork == false && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -eu
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          project="${GITHUB_REPOSITORY#*/}"
+          url="https://${owner}.github.io/${project}/"
+          public="$RUNNER_TEMP/public.html"
+          # Pages deploys separately. Allow time for its CDN to serve the new file.
+          for attempt in {1..18}; do
+            if curl --fail --silent --show-error --max-time 8 "${url}?rev=${GITHUB_SHA}" -o "$public" && cmp -s index.html "$public"; then
+              echo "Public page matches index.html"
+              exit 0
+            fi
+            echo "Waiting for GitHub Pages ($attempt/18)"
+            sleep 8
+          done
+          echo "::error::Published HTML could not be verified"
+          exit 1
